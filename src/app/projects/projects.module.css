@@ -15,6 +15,11 @@
 .grid :global(.project-item) { min-width:0; border-radius:7px; display:flex; flex-direction:column; }
 .grid :global(.project-card__label) { font-size:.62rem; padding:13px 16px; min-height:42px; }
 .grid :global(.project-card__visual) { aspect-ratio:3/2; }
+.grid :global(.project-card__image) { object-fit:contain; padding:10px; }
+.grid :global(.project-card__caption) { position:absolute; z-index:2; right:12px; bottom:10px; left:12px; color:#fff; font-size:.62rem; font-weight:600; line-height:1.4; text-shadow:0 1px 5px rgba(0,0,0,.72); }
+.grid :global(.project-card__placeholder) { position:absolute; z-index:1; inset:0; display:flex; flex-direction:column; justify-content:center; gap:13px; padding:clamp(20px,3vw,34px); background:#f1eeeb; color:#21162e; }
+.grid :global(.project-card__placeholder > span:first-child) { color:#7042c3; font-size:.65rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+.grid :global(.project-card__placeholder > span:last-child) { max-width:280px; font-size:clamp(1.15rem,1.8vw,1.55rem); font-weight:600; letter-spacing:-.03em; line-height:1.2; }
 .grid :global(.project-item__info) { display:flex; flex-direction:column; flex:1; padding:18px; }
 .grid :global(.project-item__info h3) { font-size:1.15rem; line-height:1.2; min-height:0; margin:0 0 12px; font-weight:700; letter-spacing:-.025em; }
 .grid :global(.project-item__info p) { font-size:.83rem; line-height:1.6; margin:0 0 18px; min-height:0; color:var(--text-secondary); }

@@ -611,9 +611,9 @@ img {
     rgba(255, 255, 255, 0.08);
 
   background:
-    rgba(20, 15, 28, 0.84);
+    rgba(20, 15, 28, 0.94);
 
-  backdrop-filter: blur(14px);
+  backdrop-filter: blur(8px);
 }
 
 .site-header__inner {
@@ -640,7 +640,7 @@ img {
 
   align-items: center;
 
-  gap: 1.75rem;
+  gap: 1.55rem;
 }
 
 .nav a {
@@ -676,21 +676,31 @@ img {
 
   background-image:
     linear-gradient(
+      rgba(78, 49, 111, 0.11),
+      rgba(78, 49, 111, 0.11)
+    ),
+    linear-gradient(
+      115deg,
+      rgba(57, 37, 79, 0.2) 0%,
+      rgba(20, 15, 28, 0.02) 58%,
+      rgba(80, 55, 100, 0.1) 100%
+    ),
+    linear-gradient(
       90deg,
-      rgba(20, 15, 28, 0.82) 0%,
-      rgba(20, 15, 28, 0.48) 46%,
-      rgba(20, 15, 28, 0.3) 100%
+      rgba(20, 15, 28, 0.62) 0%,
+      rgba(20, 15, 28, 0.3) 46%,
+      rgba(20, 15, 28, 0.16) 100%
     ),
     linear-gradient(
       180deg,
-      rgba(20, 15, 28, 0.18) 0%,
-      rgba(20, 15, 28, 0.45) 100%
+      rgba(20, 15, 28, 0.12) 0%,
+      rgba(20, 15, 28, 0.38) 100%
     ),
     url("/hero-white-mountains.png");
 
   background-size: cover;
 
-  background-position: 58% center;
+  background-position: center 56%;
 
   background-repeat: no-repeat;
 }
@@ -701,15 +711,10 @@ img {
   inset: 0;
 
   background:
-    radial-gradient(
-      circle at 26% 18%,
-      rgba(139, 92, 246, 0.2),
-      transparent 36%
-    ),
     linear-gradient(
       180deg,
       rgba(20, 15, 28, 0) 0%,
-      rgba(20, 15, 28, 0.24) 100%
+      rgba(20, 15, 28, 0.18) 100%
     );
 
   pointer-events: none;
@@ -724,7 +729,7 @@ img {
     5rem 0
     5.5rem;
 
-  max-width: 760px;
+  max-width: var(--page-max);
 }
 
 .eyebrow,
@@ -757,14 +762,14 @@ img {
 
   font-size:
     clamp(
-      3.8rem,
-      8vw,
-      7rem
+      3.2rem,
+      5.4vw,
+      5.25rem
     );
 
   line-height: 0.95;
 
-  letter-spacing: -0.06em;
+  letter-spacing: -0.045em;
 
   font-weight: 700;
 }
@@ -775,11 +780,11 @@ img {
 
 .hero__lead {
   margin:
-    1.75rem
+    1.35rem
     0
     0;
 
-  max-width: 720px;
+  max-width: 670px;
 
   font-size:
     clamp(
@@ -801,7 +806,16 @@ img {
 
   gap: 0.9rem;
 
-  margin-top: 2rem;
+  margin-top: 1.6rem;
+}
+
+.hero__actions .button {
+  min-height: 48px;
+  border-radius: 5px;
+}
+
+.hero__actions .button--primary {
+  box-shadow: none;
 }
 
 /* ========================================================= */
@@ -2429,48 +2443,21 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--lavender); outl
 .journey-page .tag-row { gap:6px; margin:12px 0; }
 .journey-page .tag-row span { padding:5px 8px; border-radius:5px; font-size:.68rem; }
 .journey-role-copy .text-link { font-size:.78rem; }
-.journey-focus { display:grid; grid-template-columns:1.15fr 1fr 1fr; padding:22px 0 8px; }
-.journey-focus>section { display:flex; gap:14px; padding:0 22px; border-right:1px solid rgba(185,160,255,.14); }
-.journey-focus>section:first-child { padding-left:12px; }
-.journey-focus>section:last-child { border:0; }
-.journey-icon { width:30px; height:30px; flex-shrink:0; color:var(--violet); }
+.journey-focus { padding:22px 24px 8px; border-bottom:1px solid rgba(185,160,255,.14); }
+.journey-focus>section { display:block; padding:0; border:0; }
+
+
+
 .journey-focus h3 { font-size:.9rem; margin:0 0 10px; }
-.journey-focus p,.journey-focus li { font-size:.78rem; line-height:1.6; color:var(--text-secondary); }
-.journey-focus ul { padding-left:16px; margin:0; }
-.journey-context { margin:0; }
-.journey-pending { display:inline-block; font-size:.62rem; color:var(--lavender); border-bottom:1px dashed rgba(185,160,255,.4); padding-bottom:3px; }
-.journey-timeline-section { padding:40px 0 48px; border-top:1px solid var(--border-dark); background:linear-gradient(135deg,rgba(139,92,246,.07),transparent); }
-.journey-section-heading { display:grid; grid-template-columns:1.2fr 1fr; align-items:center; gap:50px; }
-.journey-page h2 { letter-spacing:-.035em; }
-.journey-section-heading h2,.journey-beyond h2,.journey-cta h2 { font-size:clamp(1.7rem,3vw,2.5rem); line-height:1.12; margin:10px 0 12px; }
-.journey-section-heading p:not(.section-kicker),.journey-cta p:not(.section-kicker) { font-size:.88rem; line-height:1.6; color:var(--text-secondary); }
-.journey-section-heading>p { border-left:1px solid var(--border-dark); padding-left:26px; }
-.journey-timeline { list-style:none; display:grid; grid-template-columns:repeat(3,1fr); gap:35px; padding:0 30px; margin:30px 0 0; }
-.journey-timeline li { position:relative; text-align:center; }
-.journey-time { display:block; font-size:.8rem; padding-bottom:32px; }
-.journey-timeline li:before { content:''; position:absolute; left:-18px; right:-18px; top:38px; height:1px; background:rgba(185,160,255,.4); }
-.journey-timeline li:after { content:''; position:absolute; left:calc(50% - 7px); top:31px; width:15px; height:15px; background:var(--violet); border-radius:50%; box-shadow:0 0 20px rgba(139,92,246,.5); }
-.journey-timeline li>div { border:1px solid rgba(185,160,255,.4); border-radius:6px; padding:17px 12px; min-height:136px; background:rgba(139,92,246,.06); }
-.journey-timeline h3 { font-size:.85rem; margin:0 0 8px; }
-.journey-timeline p,.journey-timeline li>div>span,.journey-timeline a { font-size:.74rem; color:var(--text-secondary); line-height:1.5; }
-.journey-timeline p { margin:5px 0; }
-.journey-future>div { border-style:dashed!important; }
-.journey-future:after { background:var(--bg-elevated)!important; box-shadow:none!important; }
-.journey-beyond { color:var(--ink); background:var(--warm-white); padding:35px 0; }
-.journey-beyond-grid { display:grid; grid-template-columns:1.35fr 1fr; align-items:center; gap:35px; }
-.journey-beyond .section-kicker { color:#7043ca; }
-.journey-beyond-grid>div>p:not(.section-kicker) { font-size:.86rem; line-height:1.6; }
-.journey-beyond figure { margin:0; }
-.journey-beyond figure img { aspect-ratio:4/3; object-fit:cover; border-radius:8px; }
-.journey-beyond figcaption { margin-top:6px; font-size:.6rem; color:#635b6d; }
-.journey-values { display:grid; grid-template-columns:repeat(4,1fr); margin-top:24px; gap:14px; }
-.journey-values h3 { font-size:.78rem; margin:10px 0 5px; }
-.journey-values p { font-size:.7rem; line-height:1.5; margin:0; }
+.journey-focus li { font-size:.78rem; line-height:1.6; color:var(--text-secondary); }
+.journey-focus ul { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px 36px; padding-left:18px; margin:0; }
+
+
 .journey-cta { padding:48px 0; background:linear-gradient(90deg,rgba(20,15,28,.95),rgba(20,15,28,.65)),url('/hero-white-mountains.webp') center 65%/cover; }
 .journey-cta>.page-shell { display:flex; align-items:center; justify-content:space-between; gap:30px; }
 .journey-cta .hero__actions { flex-shrink:0; }
-@media(max-width:1000px) { .journey-focus>section { padding:0 12px; gap:9px; } .journey-focus .journey-icon { width:24px; } .journey-beyond-grid { grid-template-columns:1fr; } .journey-beyond figure { display:none; } .journey-cta>.page-shell { align-items:flex-start; flex-direction:column; } }
-@media(max-width:760px) { .journey-hero { padding:65px 0 20px; } .journey-overview { grid-template-columns:1fr; } .journey-photo { min-height:250px; } .journey-role-copy { padding:24px; } .journey-focus { grid-template-columns:1fr; gap:24px; } .journey-focus>section { border:0; padding:0 8px; } .journey-focus>section:first-child { padding-left:8px; } .journey-section-heading { grid-template-columns:1fr; gap:5px; } .journey-section-heading>p { border:0; padding:0; } .journey-timeline { grid-template-columns:1fr; padding:0 0 0 25px; gap:22px; } .journey-timeline li { text-align:left; padding-left:15px; } .journey-time { padding:0 0 10px; } .journey-timeline li:before { left:-14px; top:0; bottom:-22px; right:auto; width:1px; height:auto; } .journey-timeline li:last-child:before { bottom:0; } .journey-timeline li:after { left:-21px; top:3px; } .journey-timeline li>div { min-height:0; } .journey-values { grid-template-columns:repeat(2,1fr); gap:24px; } .journey-cta .hero__actions { flex-wrap:wrap; } .journey-role,.journey-focus { scroll-margin-top:165px; } }
+@media(max-width:1000px) { .journey-focus ul { grid-template-columns:1fr; } .journey-cta>.page-shell { align-items:flex-start; flex-direction:column; } }
+@media(max-width:760px) { .journey-hero { padding:65px 0 20px; } .journey-overview { grid-template-columns:1fr; } .journey-photo { min-height:250px; } .journey-role-copy { padding:24px; } .journey-focus { padding:20px 16px 8px; } .journey-cta .hero__actions { flex-wrap:wrap; } .journey-role,.journey-focus { scroll-margin-top:165px; } }
 
 .journey-page h1,.journey-page h2,.journey-page h3 { font-weight:700; }
 
@@ -2502,3 +2489,7 @@ main#main-content { scroll-margin-top:88px; }
 .journey-story h3 { font-size:1rem; font-weight:700; line-height:1.25; margin:10px 0 12px; }
 .journey-story p:not(.section-kicker) { font-size:.83rem; line-height:1.65; color:var(--text-secondary); margin:0; }
 @media(max-width:900px) { .journey-story { grid-template-columns:1fr; gap:25px; } }
+
+.journey-interests { padding:34px 0; color:var(--ink); background:var(--warm-white); }
+.journey-interests .section-kicker { color:#7043ca; }
+.journey-interests p:not(.section-kicker) { max-width:850px; margin:10px 0 0; font-size:clamp(1.1rem,2vw,1.45rem); line-height:1.45; letter-spacing:-.02em; }

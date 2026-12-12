@@ -13,17 +13,15 @@ export default function HomeHero({
       <div className="hero__overlay" />
 
       <div className="hero__content page-shell">
-        <p className="eyebrow">
-          Computer Engineering · Northeastern University
-        </p>
+        <p className="eyebrow">Computer Engineering · Northeastern University</p>
 
         <h1>
-          Hi, I’m <span>Justin Ho.</span>
+          Hi, I&apos;m <span>Justin Ho.</span>
         </h1>
 
         <p className="hero__lead">
-          I build thoughtful hardware and software systems, from digital logic
-          and embedded design to polished interactive experiences.
+          I&apos;m a computer engineering student at Northeastern University
+          interested in embedded systems, hardware, and software development.
         </p>
 
         <div className="hero__actions">
