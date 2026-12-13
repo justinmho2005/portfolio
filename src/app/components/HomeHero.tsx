@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { contact } from "../../data/contact";
 import styles from "./HomeHero.module.css";
+import HeroGrid from "./HeroGrid";
 
 type HomeHeroProps = {
   includeId?: boolean;
@@ -11,6 +12,7 @@ export default function HomeHero({
 }: HomeHeroProps) {
   return (
     <section id={includeId ? "top" : undefined} className={styles.hero}>
+      {includeId && <HeroGrid />}
       <div className={`page-shell ${styles.layout}`}>
         <h1>Justin Ho</h1>
         <p className={styles.intro}>Computer Engineering &amp; Computer Science</p>
