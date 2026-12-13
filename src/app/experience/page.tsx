@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import SectionHeader from "../components/SectionHeader";
 import { experience } from "../../data/experience";
 import { experiencePhotos } from "../../data/experiencePhotos";
@@ -31,8 +30,6 @@ export default function Page() {
         </div>}
       </article>;
     })}</div>
-    <section className="journey-interests"><div className="page-shell"><p className="section-kicker">Outside engineering</p><p>When I&apos;m away from class or work, I&apos;m usually golfing, following sports, or looking for a trail to hike.</p></div></section>
-    <section className="journey-cta"><div className="page-shell"><div><p className="section-kicker">02 / Next step</p><h2>Let’s build what’s next.</h2><p>Interested in my experience or want to talk about engineering?</p></div><div className="hero__actions"><Link href="/contact" className="button button--primary">Get in touch →</Link><Link href="/projects" className="button button--secondary">Explore projects →</Link></div></div></section>
-  </main><footer className="footer"><div className="page-shell footer__inner"><p>© 2026 Justin Ho</p><Link href="/#top">Back to Home ↑</Link></div></footer></>;
+  </main></>;
 }
 

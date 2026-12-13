@@ -23,6 +23,6 @@ export default function Page() {
       <div className={styles.directLinks}><a href={contact.phoneHref}>Phone: {contact.phone}</a><a href={contact.portfolioRepository} target="_blank" rel="noreferrer">Portfolio source code ↗</a></div>
       <aside className={styles.resume}><div><h3>Looking for my resume?</h3><p>See an overview of my experience, education, skills, and projects. Email me if you need a PDF copy.</p></div><Link href="/resume" className={styles.outline}>View resume page →</Link></aside>
     </div></section>
-  </main><footer className="footer"><div className="page-shell footer__inner"><p>© 2026 Justin Ho</p><Link href="/#top">Back to Home ↑</Link></div></footer></>;
+  </main></>;
 }
 

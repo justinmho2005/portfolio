@@ -23,9 +23,5 @@
 .grid :global(.tag-row span) { font-size:.62rem; border-radius:4px; padding:5px 8px; }
 .grid :global(.project-card__link) { font-size:.8rem; margin-top:16px; padding-top:0; }
 .grid :global(.project-card__link span) { width:28px; height:28px; }
-.cta { padding:35px 0; background:linear-gradient(90deg,rgba(20,15,28,.95),rgba(20,15,28,.65)),url('/hero-white-mountains.webp') center 65%/cover; }
-.ctaInner { display:flex; align-items:center; justify-content:space-between; gap:35px; }
-.cta p:not(.label) { font-size:.85rem; color:var(--text-secondary); line-height:1.6; }
-.actions { display:flex; flex-wrap:wrap; gap:12px; flex-shrink:0; }
-@media(max-width:1000px) { .grid { gap:15px; } .grid :global(.project-card__label) { font-size:.55rem; padding:12px; } .grid :global(.project-item__info) { padding:15px; } .grid :global(.project-item__info h3) { font-size:1.05rem; } .ctaInner { align-items:flex-start; flex-direction:column; gap:15px; } }
+@media(max-width:1000px) { .grid { gap:15px; } .grid :global(.project-card__label) { font-size:.55rem; padding:12px; } .grid :global(.project-item__info) { padding:15px; } .grid :global(.project-item__info h3) { font-size:1.05rem; } }
 @media(max-width:760px) { .grid { grid-template-columns:1fr; } .grid :global(.project-card__label) { font-size:.65rem; } .grid :global(.project-item__info) { padding:20px; } .grid :global(.project-item__info h3) { font-size:1.3rem; } .hero { padding:35px 0; } }

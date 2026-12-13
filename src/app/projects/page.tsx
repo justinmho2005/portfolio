@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import ProjectCard from "../components/ProjectCard";
 import { featuredProjects, projectVisuals, remainingProjects } from "../../data/projects";
 import styles from "./projects.module.css";
@@ -41,7 +40,6 @@ export default function ProjectsPage() {
           </div>
         </div>
       </section>
-      <section className={styles.cta}><div className={`page-shell ${styles.ctaInner}`}><div><p className={styles.label}>Keep exploring</p><h2>Engineering beyond the project.</h2><p>See how academic work connects with my co-op experience.</p></div><div className={styles.actions}><Link className="button button--primary" href="/experience">View experience →</Link><Link className="button button--secondary" href="/contact">Get in touch →</Link></div></div></section>
     </main>
   );
 }
