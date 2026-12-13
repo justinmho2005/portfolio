@@ -4,6 +4,8 @@
 }
 
 .hero[id] {
+  --name-scale: 1.1;
+  --resume-fill: var(--bg-primary);
   position: relative;
   isolation: isolate;
   display: grid;
@@ -26,7 +28,20 @@
   padding-block: clamp(4rem, 7vw, 7rem);
 }
 
-.hero[id] .layout { padding-block: clamp(1rem, 4dvh, 3rem); }
+.hero[id] .layout { padding-block: clamp(1rem, 4dvh, 3rem) 4.5rem; }
+
+.aboutLink {
+  position: absolute;
+  bottom: clamp(.5rem, 2svh, 1.5rem);
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: color-mix(in srgb, var(--accent) 72%, transparent);
+}
+
+.aboutLink:is(:hover, :focus-visible) { color: var(--accent); }
 
 .university {
   margin: .25rem 0 0;
@@ -37,7 +52,7 @@
 
 .hero h1 {
   margin: 1.25rem 0 .85rem;
-  font-size: calc(clamp(3.5rem, 7.5vw, 6.6rem) * var(--heading-scale, 1));
+  font-size: calc(clamp(3.5rem, 7.5vw, 6.6rem) * var(--heading-scale, 1) * var(--name-scale, 1));
   font-weight: 650;
   letter-spacing: -.065em;
   line-height: 1;
@@ -82,7 +97,7 @@
 }
 
 .actions .secondary {
-  background: transparent;
+  background: var(--resume-fill, transparent);
   border-color: var(--accent);
   color: var(--link);
 }
@@ -90,7 +105,7 @@
 @media (hover: hover) and (pointer: fine) {
   .actions a:hover { transform: translateY(-2px); }
   .primary:hover { background-color: var(--button-hover); }
-  .actions .secondary:hover { background-color: color-mix(in srgb, var(--accent) 8%, transparent); }
+  .actions .secondary:hover { background-color: color-mix(in srgb, var(--accent) 8%, var(--resume-fill, transparent)); }
 }
 
 .actions a:active {
@@ -132,7 +147,7 @@
 @media (max-width: 760px) {
   .layout { padding-block: 3rem; }
 
-  .hero h1 { font-size: calc(clamp(2.9rem, 13.2vw, 5.3rem) * var(--heading-scale, 1)); }
+  .hero h1 { font-size: calc(clamp(2.9rem, 13.2vw, 5.3rem) * var(--heading-scale, 1) * var(--name-scale, 1)); }
   .actions { gap: .625rem; }
   .actions a { padding-inline: 1rem; }
 }

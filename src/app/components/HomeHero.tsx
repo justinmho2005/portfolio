@@ -33,6 +33,13 @@ export default function HomeHero({
           <a href={contact.emailHref}>Email</a>
         </div>
       </div>
+      {includeId && (
+        <a className={styles.aboutLink} href="#about" aria-label="Scroll to About me">
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="m5 9 7 7 7-7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </a>
+      )}
     </section>
   );
 }

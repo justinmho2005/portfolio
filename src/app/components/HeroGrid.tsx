@@ -19,20 +19,22 @@ export default function HeroGrid() {
     let width = 0, height = 0, frame = 0;
     let x = 0, y = 0, targetX = 0, targetY = 0;
     let strength = 0, active = false;
+    const dots: { left: number; top: number; opacity: number; weight: number }[] = [];
 
-    function draw() {
+    function draw(refresh = false) {
       if (!ctx) return;
-      ctx.clearRect(0, 0, width, height);
       ctx.fillStyle = "currentColor";
-      for (let i = (width % pitch) / 2; i < width; i += pitch) {
-        for (let j = (height % pitch) / 2; j < height; j += pitch) {
-          const distance = ((i - x) ** 2 + (j - y) ** 2) / (reach * reach);
-          const weight = strength * Math.max(0, 1 - distance) ** 2;
-          ctx.globalAlpha = .17 + .2 * weight;
-          ctx.beginPath();
-          ctx.arc(i, j, .85 + .65 * weight, 0, Math.PI * 2);
-          ctx.fill();
-        }
+      for (const dot of dots) {
+        const { left, top, opacity } = dot;
+        const distance = ((left - x) ** 2 + (top - y) ** 2) / (reach * reach);
+        const weight = strength * Math.max(0, 1 - distance) ** 2;
+        if (!refresh && weight === dot.weight) continue;
+        dot.weight = weight;
+        ctx.clearRect(left - 3, top - 3, 6, 6);
+        ctx.globalAlpha = opacity * (.17 + .3 * weight);
+        ctx.beginPath();
+        ctx.arc(left, top, .85 + .65 * weight, 0, Math.PI * 2);
+        ctx.fill();
       }
     }
 
@@ -43,7 +45,19 @@ export default function HeroGrid() {
       canvas.width = Math.round(width * scale);
       canvas.height = Math.round(height * scale);
       ctx?.setTransform(scale, 0, 0, scale, 0, 0);
-      draw();
+
+      // Cache the elliptical fade so pointer updates only repaint affected dots.
+      const radiusX = Math.min(width / 2, 510);
+      const radiusY = Math.min(height / 2, 310);
+      dots.length = 0;
+      for (let i = (width % pitch) / 2; i < width; i += pitch) {
+        for (let j = (height % pitch) / 2; j < height; j += pitch) {
+          const radius = Math.hypot((i - width / 2) / radiusX, (j - height / 2) / radiusY);
+          const t = Math.max(0, Math.min(1, (radius - .42) / .58));
+          dots.push({ left: i, top: j, opacity: t * t * (3 - 2 * t), weight: 0 });
+        }
+      }
+      draw(true);
     }
 
     function tick() {
@@ -82,7 +96,7 @@ export default function HeroGrid() {
 
     const observer = new ResizeObserver(resize);
     observer.observe(canvas);
-    const theme = new MutationObserver(draw);
+    const theme = new MutationObserver(() => draw(true));
     theme.observe(document.documentElement, { attributes: true, attributeFilter: ["style"] });
     motion.addEventListener("change", leave);
     hero.addEventListener("pointermove", move);
