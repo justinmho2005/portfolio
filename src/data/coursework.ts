@@ -92,18 +92,20 @@ export const coursework = [
     summary: "A factory selects Basic or Whitehead rules. Both variants share an abstract model, a text controller and a view, with JUnit tests.",
     sections: [
       {
-        title: "One controller for two games",
-        text: "For this individual project, I built two versions of solitaire that use the same text commands. The first command-line argument, basic or whitehead, tells the factory which model to create. Two optional numbers set the tableau pile count and the number of visible draw cards. For example, whitehead 7 3 selects Whitehead with the default layout shown below.",
+        title: "Two rule sets, one interface",
+        text: "I built Basic and Whitehead Klondike around the same text commands. Both games need to deal a deck, track the draw pile, and move cards to foundations. They disagree about which cards a player can see and which moves are legal.\n\nA factory reads the first command-line argument, basic or whitehead, to select the concrete model. Two optional numbers set the tableau pile count and the number of visible draw cards. For example, whitehead 7 3 selects Whitehead with seven piles and three visible draw cards.",
       },
       {
-        title: "Dealing and maintaining state",
+        title: "Shared model and variant rules",
         text: "The shared abstract model checks that the deck can supply the triangular deal and that suit runs start at aces and have consistent lengths. It deals one card to the first tableau pile, two to the second and so on. The remaining cards form the draw pile. The view shows a window into that pile, with the first draw card available to play. Discarding rotates it out of the way.",
       },
       {
-        title: "Where the rules diverge",
+        title: "Legal moves and visibility",
+        subsection: true,
         text: "Basic exposes the last card of each tableau pile at the deal. A descending move must alternate colors, and only a king can start an empty pile. Whitehead deals every tableau card face up, builds down in the same color and allows any rank on an empty pile. For example, a red six can go on a black seven in Basic or a red seven in Whitehead.",
         screenshots: [
           {
+            lead: true,
             src: "/projects/klondike/basic.png",
             width: 606, height: 237,
             alt: "Basic Klondike with seven piles. The seventh pile shows six question marks above the two of hearts.",
@@ -113,20 +115,21 @@ export const coursework = [
             src: "/projects/klondike/whitehead.png",
             width: 656, height: 238,
             alt: "Whitehead Klondike with all seven columns face up and the two of hearts at the bottom of the last pile.",
-            caption: "Whitehead reveals every rank and suit. The draw and empty foundations match the Basic board above.",
+            caption: "Whitehead reveals every rank and suit. The draw and empty foundations match the opening Basic board.",
           },
         ],
       },
       {
         title: "Scoring and completion",
+        subsection: true,
         text: "Both games start a foundation with an ace and build upward in the same suit. The score counts cards across all foundations. The model checks for available moves from the tableau and draw. When play ends, the controller compares the score with the deck size to distinguish a win from a game that ended with cards still outside the foundations.",
       },
       {
-        title: "Following a move from input to display",
-        text: "On either board above, the ace of clubs is exposed in the first pile. The command mpf 1 1 asks the controller to move it to the first foundation. The model checks the pile indices and the foundation rule. If accepted, the view shows the ace in the foundation and the score increases by one. An illegal move produces feedback and another prompt. The player can type q even while the controller is waiting for a pile number.",
+        title: "From a text command to a move",
+        text: "The ace of clubs is exposed in the first pile of both example deals. The command mpf 1 1 asks the controller to move it to the first foundation. The model checks the pile indices and foundation rule. If accepted, the score increases by one and the view renders the ace in its new position.\n\nAn illegal move produces feedback and a new prompt. The controller also accepts q while waiting for a pile number, so it needs to recognize a quit request at each step of parsing.",
       },
       {
-        title: "JUnit checks",
+        title: "JUnit tests and edge cases",
         text: "JUnit tests cover pile operations, model behavior, controller input, board rendering and factory selection. Whitehead cases check the face-up deal, unchanged foundation rules and rejection of a second start. Controller cases include quitting before a move and quitting while the controller is still reading its arguments. Keeping these checks separate helps distinguish a rule error from a parsing or display error.",
       },
     ],
@@ -143,8 +146,8 @@ export const coursework = [
         text: "The game accepts a code length, guess limit, color bank and duplicate-color setting. It rejects an empty palette, nonpositive limits and a code longer than the available palette when repeats are disabled. A recursive generator picks a random color and removes it from the remaining choices only when repeats are forbidden.",
       },
       {
-        title: "Scoring and editing a guess",
-        text: "Number keys select colors, Backspace removes a choice and Enter submits a full row. Recursive lists represent the pegs and previous rows. Feedback separates exact matches from colors found in other positions. That distinction tells the player whether to keep a peg in place or try it elsewhere.",
+        title: "Exact and misplaced matches",
+        text: "Recursive lists hold the pegs in a guess and the history of submitted rows. Feedback counts pegs in the correct position separately from colors present elsewhere in the secret. Swapping two distinct colors can preserve the set of colors while changing both counts.\n\nNumber keys add a color to the current row. Backspace removes the latest choice, and Enter submits a complete row for evaluation.",
       },
       {
         title: "Ending a round and checking feedback",
@@ -168,7 +171,7 @@ export const coursework = [
         text: "Pink connects left to right, while magenta connects top to bottom. The game starts a depth-first search at matching cells on the appropriate edge. It follows same-color neighbors above, below, left and right, marking each visited cell so cycles cannot send the search back through the same path.",
       },
       {
-        title: "Recognizing a win",
+        title: "Winning paths and stopping conditions",
         text: "A path can turn or branch, so counting claimed cells would miss the shape of the connection. Reaching the target edge ends the search successfully. The game displays a winner message and stops accepting further moves.",
       },
     ],
@@ -210,7 +213,7 @@ export const coursework = [
         text: "Mouse coordinates identify the selected row and column. The game tracks face-up cards and the current guess so one card cannot fill both positions. Two different suits of the same rank form a pair. Examples check that two aces match while still counting as distinct cards.",
       },
       {
-        title: "Tracking play",
+        title: "Tracking a round and resetting state",
         text: "The display tracks guesses, elapsed time, pairs found and pairs remaining. Finding all 26 pairs ends the round. Pressing R clears the deck, rows and current selection, then shuffles and deals the board again.",
       },
     ],
@@ -230,7 +233,7 @@ export const additionalCoursework = [
         text: "A HashMap uses a row and column pair as its key. An unset cell reads as 0.0, but a separate membership check distinguishes it from a cell explicitly assigned zero. Negative coordinates are rejected. Assigning a cell extends the height and width to include its position without allocating the intervening rectangle.",
       },
       {
-        title: "Translating a command",
+        title: "Command parsing and verification",
         text: "The text controller translates assign-value B 2 200 into a write at zero-based row 1, column 1. A print-value command uses the same conversion. Tests send scripted input to a mock sheet and inspect the calls, isolating coordinate translation from storage. Other tests check the welcome and farewell messages.",
       },
     ],
@@ -247,7 +250,7 @@ export const additionalCoursework = [
         text: "A builder accepts an explicit starting sequence or generates one from a requested length. Supplying the random source makes the choices controllable during setup. The model exposes a read-only sequence so the view can display the pattern without editing it.",
       },
       {
-        title: "Following a click through Swing",
+        title: "Handling clicks and sequence changes",
         text: "The panel reports a selected color on mouse release. The controller passes it to the model, which checks the next expected position. A correct click advances the display. Completing the sequence adds a random color and returns the index to the start. A wrong click resets the index and prompts the panel to display an error and reload the sequence.",
       },
     ],
@@ -264,7 +267,7 @@ export const additionalCoursework = [
         text: "Both interfaces support size and indexed access. The mutable implementation wraps a recursive list with front, back and indexed insertion plus removal. The immutable implementation exposes no such edits. Its builder accumulates elements and copies the list at build time so later additions to the builder do not extend an earlier result.",
       },
       {
-        title: "Preserving order across conversions",
+        title: "Conversion, mapping, and order",
         text: "Converting a mutable list walks its elements in index order and appends them to the immutable builder. The reverse conversion produces a mutable list. Mapping applies a function to each element in order and can change the element type. Tests cover builder insertion, mapping, mutable operations and conversion.",
       },
     ],
@@ -281,7 +284,7 @@ export const additionalCoursework = [
         text: "The model validates the initial limit, APR and fee. A charge that would reach or exceed the limit leaves the balance unchanged. Payments update both the balance and the amount paid this cycle, which the account compares with the minimum due.",
       },
       {
-        title: "Calculating the next minimum",
+        title: "Interest and minimum payments",
         text: "Cycle processing applies interest using the stored APR. For a balance at or below 50, the next minimum is the balance. For larger balances, missing the prior minimum adds interest and a late fee to the percentage-based minimum. The public tests exercise expenses, payments, limit increases and cycle processing.",
       },
     ],
@@ -299,24 +302,36 @@ export const compilerProject = {
   sections: [
     {
       title: "One language, two execution paths",
-      text: "In Homeworks 10 and 11, I explored two ways to run a small imperative language in OCaml. The interpreter walks a tree of expressions and commands. The compiler translates that tree into a list of instructions for a virtual machine. A short countdown shows where the two approaches differ, from looking up a variable to deciding when to leave a loop.",
+      text: "I built an interpreter and a compiler for the same small imperative language in OCaml. Both start with a tree of expressions and commands. Expressions describe values, variable references, and operations. Commands describe assignments, sequences, branches, and loops.\n\nA countdown from two makes the difference between the two paths visible. The interpreter can revisit the loop’s guard directly in the tree. The compiler has to turn that same loop into a flat sequence of instructions and tell the machine where to jump.",
+      diagram: {
+        source: "Expression and command tree",
+        paths: [
+          { label: "Interpreter", detail: "Evaluate nodes in the current environment" },
+          { label: "Compiler", detail: "Emit instructions for the stack machine" },
+        ],
+        result: "Compare final variable values",
+        caption: "The interpreter executes the tree directly. On the compiled path, the virtual machine executes the generated instructions before the comparison.",
+      },
     },
     {
-      title: "What changes after an assignment?",
-      text: "The interpreter looks up variables in a string-keyed environment. It evaluates the right side of an assignment before updating the binding. A sequence passes the first command’s resulting environment to the second. A conditional selects one branch, while a loop evaluates its guard again using the environment returned by the body.",
+      title: "Interpreter and variable bindings",
+      text: "The interpreter keeps a string-keyed environment. When it encounters an assignment, it evaluates the right-hand side using the current bindings, then updates the target variable. That order lets the countdown read the old value of n before replacing it.\n\nA sequence passes the first command’s resulting environment to the second. A conditional evaluates one branch. A loop tests its guard again using the environment returned by the body.",
     },
     {
-      title: "Compiling a countdown",
-      text: "The expression compiler emits Push for a literal and Get for a variable. It compiles arguments before emitting PrimOp for addition, multiplication, subtraction, equality or greater-than comparison. The countdown assignment n := n − 1 becomes Get n, Push 1, PrimOp Sub, Set n. The final instruction stores the result back in the environment.",
+      title: "Stack-machine instructions",
+      text: "The expression compiler emits Push for literals and Get for variables. It compiles arguments before emitting PrimOp for addition, multiplication, subtraction, equality, or greater-than comparison. The countdown’s update, n := n − 1, takes four instructions. Set stores the result back in the environment.",
+      example: 'StackLang.Get "n";\nStackLang.Push 1;\nStackLang.PrimOp Sub;\nStackLang.Set "n";',
     },
     {
       title: "Why operand order matters",
+      subsection: true,
       text: "The program counter selects the next instruction. The environment holds named values between commands, while the operand stack holds intermediate results. Starting with n equal to 2, the stack receives 2 and then 1. Subtraction pops 1 first, so the machine uses the second value popped as the left operand. Reversing them would give −1 instead of 1, a mistake that addition alone would hide.",
     },
     {
-      title: "Turning branches into jumps",
-      text: "The compiler gives each conditional fresh labels. JumpIfZero consumes the guard and directs a false result to the alternative branch. An unconditional Jump skips that branch after the true branch runs. A loop labels the guard, jumps to the exit on zero and jumps back to the guard after the body. Fresh labels keep nested branches from sharing destinations.",
+      title: "Branches, loops, and jump labels",
+      text: "A conditional needs two destinations. JumpIfZero consumes the guard and sends a false result to the alternative branch. An unconditional Jump skips that branch after the true branch runs. Each conditional receives fresh labels so a nested branch cannot reuse an outer destination.\n\nIn the compiled countdown shown at the top of the page, label 48 marks the guard. A positive value of n lets the body run and jump back to 48. When n reaches zero, JumpIfZero transfers control to label 49.",
       screenshots: [{
+        lead: true,
         src: "/projects/mini-language-compiler/while-loop.png",
         width: 1917, height: 212,
         focusLeft: true,
@@ -325,11 +340,12 @@ export const compilerProject = {
       }],
     },
     {
-      title: "Comparing example programs",
+      title: "Checking the two execution paths",
       text: "The test_compile helper starts both runs with empty environments and returns the final value of a chosen variable from each. The conditional example checks result after comparing x and y. The loop example checks n after counting down from two. The Fibonacci example repeatedly adds two running values and shifts them forward. Its helper compares sum for each input in a range.",
     },
     {
-      title: "Reading the Fibonacci results",
+      title: "Fibonacci results",
+      subsection: true,
       text: "In each pair, the interpreter’s result comes first and the stack machine’s result comes second. Some means the variable was present in the final environment. The two values agree for all eight inputs shown. That checks agreement on this example, without establishing that every program compiles correctly.",
       screenshots: [{
         src: "/projects/mini-language-compiler/fibonacci.png",
@@ -355,11 +371,11 @@ export const cs2800Projects = [
         text: "jqwik generates maps of up to ten entries with string keys and student records. Each record brings together a name, interests and an address. A property uses Jackson to serialize each map to JSON and deserialize it back into a student map, then compares the reconstructed map with the original. Jackson receives a TypeReference for the entire map so it knows to reconstruct Student values.",
       },
       {
-        title: "Decoding a color",
+        title: "Tagged color values",
         text: "A sealed Color interface has three variants. For example, an RGB triple is stored as four integers, with a tag before the three channels. The first integer identifies a named color (0), RGB (1) or CMYK (2). The remaining integers hold a name index or channel values. The decoder rejects empty arrays, unknown tags, incorrect lengths and invalid name indices.",
       },
       {
-        title: "Checking both directions",
+        title: "Round trips and invalid inputs",
         text: "One property packs a generated color, unpacks it and checks equality with the original. Another starts with an arbitrary integer array. It accepts an IllegalArgumentException from decoding or checks that repacking the decoded color reproduces the array.",
       },
     ],
@@ -372,16 +388,16 @@ export const cs2800Projects = [
     summary: "An exhaustive search for a satisfying assignment, with four ways to represent truth values.",
     sections: [
       {
-        title: "From variables to a verdict",
-        text: "A formula in conjunctive normal form (CNF) requires every clause to hold. Each clause needs at least one true literal. Substitution replaces positive literals with assigned values and applies the selected negation operation to negative literals. The checker enumerates assignments, substitutes values for variables and evaluates the resulting clauses to see whether any assignment satisfies the formula.",
+        title: "Satisfying a formula",
+        text: "A formula in conjunctive normal form requires every clause to hold. Each clause needs at least one true literal. The checker enumerates assignments and substitutes the assigned values for positive literals. For negative literals it applies the chosen representation’s negation operation.\n\nFor example, consider (x ∨ y) ∧ (¬x ∨ y). With x true and y false, the first clause holds but the second fails. Setting y to true satisfies both clauses regardless of x.",
       },
       {
-        title: "Changing the representation",
-        text: "The Sat functor takes a module that supplies truth values and logical operations. The implementations encode truth as a Boolean, 1 or 0, a string such as “true” or “false”, or a record containing a singleton or empty list. The checker builds the full list of assignments before searching it, so the list doubles with each additional variable in the enumeration. Even if the first assignment works, generating the list still costs exponential space.",
+        title: "One search, four representations",
+        text: "The Sat functor takes a module that supplies truth values and logical operations. The same search can use Booleans, 1 and 0, the strings “true” and “false”, or records containing singleton and empty lists. Only the supplied module needs to know how to negate a value in its representation.",
       },
       {
-        title: "Checking the enumeration",
-        text: "An assertion compares the assignments generated for three variables and two possible values with an explicit list. Separate conversion properties describe how a truth value should survive a round trip between representations.",
+        title: "Verification and search cost",
+        text: "An assertion compares the assignments generated for three variables and two possible values with an explicit list of eight combinations. Separate conversion properties describe how a truth value should survive a round trip between representations.\n\nThe checker builds the full assignment list before searching it. Each additional variable doubles the number of assignments, so even a match on the first attempt still requires exponential storage.",
       },
     ],
   },
@@ -397,7 +413,7 @@ export const cs2800Projects = [
         text: "Allocation scans a fixed-capacity array for an empty slot and returns its index as a reference. Freeing a cell makes its slot available for reuse. Separate counters track available space and allocations. Reads and writes return None for an out-of-range index or a slot that has been freed.",
       },
       {
-        title: "Cleaning up a partial allocation",
+        title: "Fibonacci under a fixed capacity",
         text: "To compute Fibonacci at index n, the program requests cells for indices zero through n. If space runs out, it releases the cells it secured and returns None. With enough space, it writes the base values, reads the preceding two cells to compute each subsequent value and frees the slots after reading the result.",
       },
       {
