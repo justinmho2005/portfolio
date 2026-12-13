@@ -68,16 +68,16 @@ export default function Home() { return <><main id="main-content" tabIndex={-1} 
         {experience.map(job => (
           <article key={job.company} className={styles.experienceEntry}>
             <figure className={styles.experiencePhoto}>
-              <a href={experiencePhotos[job.company].source} target="_blank" rel="noreferrer">
+              <a href={experiencePhotos[job.company].source ?? experiencePhotos[job.company].src} target="_blank" rel="noreferrer">
                 <Image
                   src={experiencePhotos[job.company].src}
                   alt={experiencePhotos[job.company].alt}
                   fill
-                  unoptimized
+                  unoptimized={!!experiencePhotos[job.company].source}
                   sizes="(max-width: 750px) 100vw, 240px"
                 />
               </a>
-              <figcaption><a href={experiencePhotos[job.company].source} target="_blank" rel="noreferrer">{experiencePhotos[job.company].credit}</a></figcaption>
+              {experiencePhotos[job.company].source && (<figcaption><a href={experiencePhotos[job.company].source} target="_blank" rel="noreferrer">{experiencePhotos[job.company].credit}</a></figcaption>)}
             </figure>
             <div className={styles.experienceContent}>
               <div className={styles.experienceRole}>

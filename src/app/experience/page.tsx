@@ -15,9 +15,18 @@ export default function Page() {
     </section>
     <div className="page-shell journey-roles">{experience.map((job, index) => {
       const role = roles[index];
+      const photo = experiencePhotos[job.company];
+      const image = photo.portrait ?? photo;
       return <article id={role.id} key={role.id} className="journey-role">
         <div className="journey-overview">
-          <figure className={`journey-photo journey-photo--${index}`}><Image src={experiencePhotos[job.company].src} alt={experiencePhotos[job.company].alt} fill unoptimized sizes="(max-width: 760px) 100vw, 460px" /><div className="journey-year"><strong>{role.year}</strong><span>Co-op</span></div><figcaption><a href={experiencePhotos[job.company].source} target="_blank" rel="noreferrer">{experiencePhotos[job.company].credit}</a></figcaption></figure>
+          <figure className={photo.portrait ? "journey-photo journey-photo--portrait" : "journey-photo"}>
+            <Image src={image.src} alt={image.alt} fill unoptimized={!!photo.source}
+              sizes="(max-width: 760px) 100vw, (max-width: 1228px) 40vw, 472px" />
+            <div className="journey-year"><strong>{role.year}</strong><span>Co-op</span></div>
+            {photo.source && (
+              <figcaption><a href={photo.source} target="_blank" rel="noreferrer">{photo.credit}</a></figcaption>
+            )}
+          </figure>
           <div className="journey-role-copy"><p className="section-kicker">0{index + 1} / Work experience</p><h2>{job.role}</h2><h3>{job.company}</h3><div className="journey-meta"><span>{job.location}</span><span>{job.period}</span></div><p>{job.summary}</p><div className="tag-row">{job.tags.map(tag => <span key={tag}>{tag}</span>)}</div><a className="text-link text-link--light" href={`#${role.id}-focus`}>Explore the work ↓</a></div>
         </div>
         <div id={`${role.id}-focus`} className="journey-focus">

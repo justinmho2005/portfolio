@@ -26,6 +26,7 @@
 .experiencePhoto { margin:0; display:flex; flex-direction:column; gap:7px; }
 .experiencePhoto>a { position:relative; display:block; aspect-ratio:1.55; overflow:hidden; background:var(--contrast-divider); }
 .experiencePhoto img { object-fit:cover; transition:transform .35s ease; }
+.experiencePhoto img[src*="charles-river-office"] { object-position:center 25%; }
 .experiencePhoto>a:hover img { transform:scale(1.035); }
 .experiencePhoto figcaption { color:var(--contrast-text); font-size:.62rem; line-height:1.4; }
 .experiencePhoto figcaption a { text-decoration:underline; text-decoration-color:var(--contrast-link); text-underline-offset:2px; }

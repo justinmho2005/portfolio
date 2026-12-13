@@ -1,8 +1,9 @@
 export type ExperiencePhoto = {
   src: string;
   alt: string;
-  credit: string;
-  source: string;
+  portrait?: { src: string; alt: string };
+  credit?: string;
+  source?: string;
 };
 
 export const experiencePhotos: Record<string, ExperiencePhoto> = {
@@ -13,9 +14,11 @@ export const experiencePhotos: Record<string, ExperiencePhoto> = {
     source: "https://jaime-chemaly-3fla.squarespace.com/",
   },
   "Charles River Development": {
-    src: "https://images1.loopnet.com/i2/bylMe7z4TPY4RehmG6alJCd3JJ59D1ekFgJ1Wy-PnXQ/110/700-District-Ave-Burlington-MA-Primary-Photo-1-Large.jpg",
-    alt: "Charles River office building at 700 District Avenue in Burlington",
-    credit: "700 District Avenue · LoopNet",
-    source: "https://www.loopnet.com/Listing/700-District-Ave-Burlington-MA/5727870/",
+    src: "/charles-river-office.webp",
+    alt: "Charles River signage above the glass entrance at 700 District Avenue in Burlington",
+    portrait: {
+      src: "/charles-river-experience.webp",
+      alt: "Justin Ho beside the Charles River logo and A State Street Company sign on a navy wall",
+    },
   },
 };

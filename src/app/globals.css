@@ -2227,7 +2227,9 @@ a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visib
 .journey-overview { display:grid; grid-template-columns:40% 60%; border:1px solid var(--divider); border-radius:10px; overflow:hidden; background:var(--bg-secondary); }
 .journey-photo { position:relative; margin:0; min-height:310px; overflow:hidden; }
 .journey-photo img { object-fit:cover; }
-.journey-photo--1 img { object-position:70% center; }
+.journey-overview .journey-photo--portrait { align-self:center; width:100%; min-height:0; aspect-ratio:7/5; }
+.journey-photo--portrait .journey-year { display:flex; align-items:baseline; gap:6px; padding:6px 10px; }
+.journey-photo--portrait .journey-year strong { font-size:1rem; }
 .journey-year { position:absolute; top:0; left:0; background:var(--bg-primary); backdrop-filter:blur(12px); padding:18px 24px; border-radius:0 0 10px 0; display:grid; }
 .journey-year strong { font-size:1.6rem; letter-spacing:.08em; }
 .journey-year span { font-size:.6rem; text-transform:uppercase; letter-spacing:.24em; }
