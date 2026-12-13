@@ -1,59 +1,213 @@
-import { technicalSkills } from "../../data/technicalSkills";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import SectionHeader from "../components/SectionHeader";
-import { experience } from "../../data/experience";
-import { projects, projectVisuals } from "../../data/projects";
-import { experiencePhotos } from "../../data/experiencePhotos";
 import { contact } from "../../data/contact";
+import { experience } from "../../data/experience";
+import { allProjects } from "../../data/projects";
+import { technicalSkills } from "../../data/technicalSkills";
+import hero from "../components/HomeHero.module.css";
+import projects from "../projects/projects.module.css";
+import ResumeNotice from "./ResumeNotice";
 import styles from "./resume.module.css";
 
-export const metadata: Metadata = { title: "Resume | Justin Ho", description: "An overview of Justin Ho's Computer Engineering and Computer Science education, co-op experience, technical skills, and projects." };
-function Icon({ kind }: { kind: string }) {
-  const paths: Record<string, string> = { file: "M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6", chip: "M7 7h10v10H7zM3 8h4m-4 4h4m-4 4h4m10-8h4m-4 4h4m-4 4h4M8 3v4m4-4v4m4-4v4M8 17v4m4-4v4m4-4v4", code: "M8 5l-6 7 6 7m8-14 6 7-6 7M14 3l-4 18", tools: "M12 3v3m0 12v3M3 12h3m12 0h3M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0", system: "M3 4h18v13H3zM12 17v4M8 21h8M7 8l-2 2 2 2m10-4 2 2-2 2", signal: "M2 12h3l3-8 4 16 4-12 3 4h3" };
-  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[kind] || paths.chip} /></svg>;
-}
-function Heading({ number, label, title, href, action }: { number: string; label: string; title: string; href?: string; action?: string }) { return <div className={styles.heading}><div><p className={styles.label}>{number} / {label}</p><h2>{title}</h2></div>{href && <Link href={href}>{action} →</Link>}</div>; }
-export default function Page() {
-  return <><SectionHeader active="Resume" /><main id="main-content" tabIndex={-1} className={styles.page}>
-    <section className={styles.hero}><div className="page-shell"><p className={styles.label}>Resume</p><h1>A concise look<br />at my <span>background.</span></h1><p>My education, experience, technical skills, and selected projects in one place.</p></div></section>
-    <section className={styles.section}><div className={`page-shell ${styles.about}`}><div><h2>About me</h2><p>I&apos;m Justin Ho, a Computer Engineering and Computer Science student at Northeastern University. I enjoy working across hardware and software, especially building physical systems and making them work with code.</p><p>I like the full engineering process: understanding a problem, building a solution, and testing it until it works as intended.</p><div className={styles.facts}><span>Combined major<strong>Computer Engineering & Computer Science</strong></span><span>Boston, MA<strong>Northeastern University · Honors Program</strong></span></div></div><aside className={styles.download}><div><Icon kind="file" /><div><h3>Resume PDF</h3><p>For a copy of my resume, email me directly.</p></div></div><Link className={styles.resumeRequest} href={contact.emailHref}>Request a copy by email ↗</Link><Link href="/contact">Contact & professional profiles →</Link></aside></div></section>
-    <section className={styles.section}><div className="page-shell"><Heading number="01" label="Experience" title="Work experience." href="/experience" action="View full experience" /><div className={styles.jobs}>{experience.map(job => { const photo = experiencePhotos[job.company]; const year = job.period.match(/\d{4}/g)?.at(-1); return <article key={job.company} className={styles.job}><div className={styles.jobImage}><Image src={photo.src} alt={photo.alt} fill unoptimized={!!photo.source} sizes="(max-width: 500px) 100vw, (max-width: 1050px) 50vw, 240px" />{year && <span>{year}</span>}</div><div className={styles.jobCopy}><h3>{job.role}</h3><p className={styles.company}>{job.company}</p><p className={styles.meta}>{job.period}<br />{job.location}</p><p>{job.summary}</p><div className={styles.tags}>{job.tags.slice(0,4).map(tag => <span key={tag}>{tag}</span>)}</div>{photo.source && (<a className={styles.photoCredit} href={photo.source} target="_blank" rel="noreferrer">Photo: {photo.credit}</a>)}</div></article>; })}</div></div></section>
-    <section className={styles.section}><div className="page-shell"><Heading number="02" label="Education" title="Northeastern University." href="/education" action="View full education" /><div className={styles.education}><figure><Image src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Ell_Hall_-_Northeastern_University_%2854953357542%29.jpg/960px-Ell_Hall_-_Northeastern_University_%2854953357542%29.jpg" alt="Ell Hall at Northeastern University in Boston" unoptimized width={960} height={540} sizes="(max-width: 800px) 100vw, 430px" /><figcaption><a href="https://commons.wikimedia.org/wiki/File:Ell_Hall_-_Northeastern_University_(54953357542).jpg" target="_blank" rel="noreferrer">Ajay Suresh / Wikimedia Commons · CC BY 4.0</a></figcaption></figure><div><h3>B.S. in Computer Engineering &amp; Computer Science</h3><p className={styles.company}>Northeastern University · Combined major, Honors Program</p><p className={styles.meta}>Expected graduation: Spring 2028 · Boston, Massachusetts</p><p>Connecting engineering fundamentals with implementation, simulation, and measurement through academic projects and co-op experience.</p><div className={styles.tags}>{["Computer Architecture", "Digital Systems", "Embedded Software", "Circuits & Signals"].map(tag => <span key={tag}>{tag}</span>)}</div></div></div></div></section>
-    <section className={styles.section}>
-      <div className="page-shell">
-        <Heading number="03" label="Technical skills" title="Tools for building and testing." />
-        <div className={styles.skills}>
-          {technicalSkills.map(({ icon, title, items }) => (
-            <article key={title}>
-              <Icon kind={icon} />
-              <h3>{title}</h3>
-              <p>{items.join(" · ")}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-    <section className={styles.section}><div className="page-shell"><Heading number="04" label="Featured projects" title="Selected projects." href="/projects" action="View all projects" /><div className={styles.projects}>{projects.filter(project => project.slug !== "analog-circuit-design").map(project => {
-      const visual = projectVisuals[project.slug];
-      return (
-        <article key={project.slug} className={styles.project}>
-          <div className={styles.projectImage}>
-            {visual ? (
-              <Image src={visual.src} alt={visual.alt} fill sizes="(max-width: 750px) 100vw, 33vw" />
-            ) : (
-              <span className="picture-placeholder">Picture coming soon.</span>
-            )}
-          </div>
-          <div className={styles.projectCopy}>
-            <h3>{project.title}</h3>
-            <p>{project.summary}</p>
-            <div className={styles.tags}>{project.tags.slice(0,3).map(tag => <span key={tag}>{tag}</span>)}</div>
-          </div>
-        </article>
-      );
-    })}</div></div></section>
-  </main></>;
+export const metadata: Metadata = {
+  title: "Resume | Justin Ho",
+  description: "Justin Ho’s engineering co-ops, education, technical skills, and selected software and hardware projects.",
+};
+
+const filename = "Justin_Ho_Resume.pdf";
+const hasResume = existsSync(join(process.cwd(), "public", filename));
+
+function ResumeAction() {
+  return (
+    <div className={`${hero.actions} ${styles.action}`}>
+      {hasResume ? (
+        <a className={hero.primary} href={`/${filename}`} download={filename}>Download resume</a>
+      ) : (
+        <ResumeNotice />
+      )}
+    </div>
+  );
 }
 
+const jobs: Record<string, { bullets: string[]; tools: string[] }> = {
+  "Fresenius Medical Care": {
+    bullets: [
+      "Refactored C++ code in an embedded audit logging system that recorded events in JSON, focusing on making the code easier to maintain.",
+      "Developed unit tests that used mocks to isolate the logging code from its dependencies.",
+      "Worked on automating verification so the team could repeat the same checks as the software changed.",
+    ],
+    tools: ["C++", "JSON", "Linux", "Unit testing", "Mocking", "Test automation"],
+  },
+  "Charles River Development": {
+    bullets: [
+      "Worked on moving an existing Java development environment into a dev container using Docker and Docker Compose.",
+      "Investigated how to preserve the Java application’s API connection to another internal application from inside the container.",
+      "Checked the setup manually and ran the existing integration tests to evaluate how the applications interacted.",
+      "Helped define the next steps for the container project, which was still in development at the end of my co-op.",
+    ],
+    tools: ["Java", "Docker", "Docker Compose", "APIs", "Dev containers", "Integration testing"],
+  },
+};
+
+const skills = [
+  ["Programming Languages", "Programming languages"],
+  ["Developer Tools", "Development tools"],
+  ["Web & Application Development", "Web & application development"],
+  ["Testing & Verification", "Testing & verification"],
+  ["Embedded Systems & Hardware", "Embedded systems & hardware"],
+  ["Engineering Tools", "Engineering tools"],
+];
+
+const selected = [
+  {
+    slug: "sanguine",
+    title: "Sanguine Strategy Game",
+    bullets: [
+      "Collaborated on a two-player Java game with a shared board model and a separate Swing view and controller for each player.",
+      "Worked on computer-player strategies that searched for legal moves and compared projected scores to decide whether a move could win a row.",
+      "Used JUnit and mock views to test controller feedback, including attempts to confirm a move without selecting both a card and a cell.",
+    ],
+  },
+  {
+    slug: "mini-language-compiler",
+    title: "Mini-Language Interpreter & Compiler",
+    bullets: [
+      "Built an OCaml interpreter and a compiler that translated expressions, assignments, conditionals, and loops into stack-machine instructions.",
+      "Generated fresh jump labels for each conditional and loop so nested control structures had distinct branch destinations.",
+      "Compared variable values from interpreted and compiled runs of conditionals, countdown loops, and Fibonacci programs.",
+    ],
+  },
+  {
+    slug: "klondike",
+    title: "Klondike Solitaire",
+    bullets: [
+      "Built Basic and Whitehead variants around a shared abstract model, text controller, and view. A factory selected the rule set at startup.",
+      "Separated variant-specific rules for dealing cards, building sequences, and filling empty piles from shared foundation logic.",
+      "Wrote JUnit tests for model behavior, rendering, and command parsing, including quitting partway through a command.",
+    ],
+  },
+  {
+    slug: "riscv-processor",
+    title: "RISC-V-Style FPGA Processor",
+    bullets: [
+      "Designed a single-cycle processor in SystemVerilog with a custom 16-bit datapath on a Xilinx Zynq FPGA.",
+      "Connected instruction decoding, registers, the arithmetic logic unit, and data memory. Routed branch decisions back to the program counter.",
+      "Tested arithmetic components with simulation vectors and inspected Vivado waveforms for overflow and branch behavior.",
+    ],
+  },
+];
+
+function Details({ bullets, tools }: { bullets: string[]; tools: string[] }) {
+  return (
+    <>
+      <ul>{bullets.map(point => <li key={point}>{point}</li>)}</ul>
+      <p className={styles.tools}>{tools.map(tool => <span key={tool}>{tool}</span>)}</p>
+    </>
+  );
+}
+
+export default function Page() {
+  return (
+    <>
+      <SectionHeader active="Resume" />
+      <main className={styles.page} id="main-content" tabIndex={-1}>
+        <header className={`page-shell ${projects.intro} ${styles.intro}`}>
+          <h1>Resume</h1>
+          <ResumeAction />
+          <p className={styles.printContact}>Justin Ho · {contact.email} · {contact.github}</p>
+        </header>
+        <div className={`page-shell ${styles.summary}`}>
+          <p>Computer Engineering and Computer Science student at Northeastern University with professional experience in software development, embedded systems, and software verification. My experience includes Java and C++ development, containerized development environments, automated testing, and hardware-software integration.</p>
+        </div>
+        <section className={styles.linen}>
+          <div className="page-shell">
+            <h2>Professional experience</h2>
+            {experience.map(job => (
+              <article key={job.company}>
+                <header className={styles.row}>
+                  <div>
+                    <h3>{job.company}</h3>
+                    <p className={styles.role}>{job.role}</p>
+                  </div>
+                  <p className={styles.meta}>{job.period}<br />{job.location}</p>
+                </header>
+                <Details {...jobs[job.company]} />
+              </article>
+            ))}
+          </div>
+        </section>
+        <section className="page-shell">
+          <h2>Education</h2>
+          <div className={styles.row}>
+            <div>
+              <h3>Northeastern University</h3>
+              <p className={styles.role}>B.S. in Computer Engineering &amp; Computer Science</p>
+              <p className={styles.facts}>Combined major · Honors Program<br />Cumulative GPA: 3.78 / 4.00</p>
+            </div>
+            <p className={styles.meta}>Boston, MA<br />Expected graduation: Spring 2028</p>
+          </div>
+          <div className={styles.course}>
+            <div>
+              <h3>Relevant coursework</h3>
+              <ul>
+                <li>Object-oriented design</li>
+                <li>Fundamentals of computer science</li>
+                <li>Logic and computation</li>
+                <li>Computer architecture</li>
+                <li>Embedded design</li>
+                <li>Circuits and signals</li>
+                <li>Electronics</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Upcoming coursework</h3>
+              <p className={styles.term}>Spring 2027</p>
+              <ul>
+                <li>Fundamentals of Software Engineering</li>
+                <li>Algorithms and Data</li>
+                <li>Computer Systems</li>
+                <li>Introduction to Databases</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <section className={styles.linen}>
+          <div className="page-shell">
+            <h2>Technical skills</h2>
+            <div className={styles.skills}>
+              {skills.map(([key, title]) => (
+                <div key={key}>
+                  <h3>{title}</h3>
+                  <p>{technicalSkills.find(group => group.title === key)?.items.join(", ")}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section className={`page-shell ${styles.projects}`}>
+          <h2>Selected projects</h2>
+          <div className={styles.entries}>
+            {selected.map(({ slug, title, bullets }) => {
+              const project = allProjects.find(item => item.slug === slug)!;
+              const context = "context" in project ? project.context : project.category;
+              const semester = context?.match(/(?:Fall|Spring|Summer|Winter) \d{4}/)?.[0];
+              return (
+                <article key={slug}>
+                  <header className={styles.row}>
+                    <h3><Link href={`/projects/${slug}`}>{title}</Link></h3>
+                    <p className={styles.meta}>{semester}</p>
+                  </header>
+                  <Details bullets={bullets} tools={project.tags} />
+                </article>
+              );
+            })}
+          </div>
+          <ResumeAction />
+        </section>
+      </main>
+    </>
+  );
+}
