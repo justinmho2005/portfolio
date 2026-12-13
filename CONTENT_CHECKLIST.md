@@ -84,6 +84,7 @@ Updated October 10, 2026. This is the consolidated content checklist for the lat
 - Confirmed: five final EECE 2413 reports; original Lab 4 schematic and PSpice sweep
 
 ## Design and launch follow-up
+- [ ] Revisit project search, filtering, sorting, pagination, and grid/list views as the collection grows.
 - [x] Save supplied planning mockups in design/references
 - [x] Complete first design passes for Home, Projects overview, Experience, Education, Resume, Contact, and four case studies
 - [ ] Final user review of image crops, typography, and spacing against references

@@ -1,34 +1,43 @@
-import ProjectPreview from "./ProjectPreview";
-import Image from "next/image";
+import { Fragment } from "react";
 import Link from "next/link";
 import type { Project } from "../../data/projects";
+import styles from "../home.module.css";
 
-export type ProjectCardVisual =
-  | { type: "preview"; caption: string }
-  | { type: "image"; src: string; alt: string; caption: string };
+type Props = {
+  project: Project;
+  title?: string;
+  description: string;
+  showDate?: boolean;
+  caption?: string;
+  children?: React.ReactNode;
+};
 
-export default function ProjectCard({ project, index, visual }: { project: Project; index: number; visual?: ProjectCardVisual }) {
+export default function ProjectCard({
+  project, title = project.title, description, showDate, caption, children,
+}: Props) {
+  const context = "context" in project ? project.context : project.category;
+  const semester = showDate && context?.match(/\b(?:Fall|Spring|Summer|Winter) \d{4}\b/)?.[0];
+
   return (
-    <article className="project-item">
-      <div className="project-card__label"><span>{String(index + 1).padStart(2, "0")}</span><span>{project.category}</span></div>
-      {visual?.type === "preview" ? (
-        <Link href={`/projects/${project.slug}`} aria-label={`View ${project.title}: ${visual.caption}`}>
-          <ProjectPreview project={project} />
-        </Link>
-      ) : visual && (
-        <figure className="project-card__figure">
-          <Link href={`/projects/${project.slug}`} className="project-card__visual" aria-label={`View ${project.title}`}>
-            <Image src={visual.src} alt={visual.alt} fill sizes="(max-width: 760px) 90vw, (max-width: 1100px) 45vw, 30vw" className="project-card__image" />
-          </Link>
-          <figcaption className="project-card__caption">{visual.caption}</figcaption>
+    <Link href={`/projects/${project.slug}`} className={styles.featuredProject} aria-label={title}>
+      {children && (
+        <figure>
+          <div className={styles.projectImage}>{children}</div>
+          {caption && <figcaption className={styles.projectCaption}>{caption}</figcaption>}
         </figure>
       )}
-      <div className="project-item__info">
-        <h3>{project.title}</h3><p>{project.summary}</p>
-        <div className="tag-row">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
-        <Link className="project-card__link" href={`/projects/${project.slug}`} aria-label={`View project: ${project.title}`}>View Project <span aria-hidden="true">→</span></Link>
+      <div>
+        <h3>{title}</h3>
+        {semester && <p className={styles.projectSemester}>{semester}</p>}
+        <p className={styles.projectDescription}>{description}</p>
       </div>
-    </article>
+      <p className={styles.projectTechnologies}>
+        {showDate ? project.tags.map((tag, index) => (
+          <Fragment key={tag}>
+            {index > 0 && " · "}<span>{tag}</span>
+          </Fragment>
+        )) : project.tags.join(" · ")}
+      </p>
+    </Link>
   );
 }
-

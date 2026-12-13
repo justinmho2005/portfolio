@@ -75,6 +75,18 @@ export default function ThemeTools({ children }: { children: React.ReactNode }) 
   const compare = params.has("palettes");
   const typeSelect = useRef<HTMLSelectElement>(null);
   const select = useRef<HTMLSelectElement>(null);
+  const tools = useRef<HTMLDetailsElement>(null);
+
+  useLayoutEffect(() => {
+    const footer = document.querySelector("footer.footer");
+    const panel = tools.current;
+    if (!footer || !panel) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      panel.classList.toggle(styles.nearFooter, entry.isIntersecting);
+    });
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, [compare]);
 
   useLayoutEffect(() => {
     const id = activate(params.get("palette") ?? sessionStorage.getItem(storageKey));
@@ -123,7 +135,7 @@ export default function ThemeTools({ children }: { children: React.ReactNode }) 
   return (
     <>
       {children}
-      <details className={styles.tools}>
+      <details ref={tools} className={styles.tools}>
         <summary>Design</summary>
         <label htmlFor="palette">Color palette</label>
         <select id="palette" ref={select} defaultValue={defaultPalette.id} aria-label="Site palette"

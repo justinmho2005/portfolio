@@ -11,6 +11,11 @@
   font-size: .875rem;
 }
 
+.nearFooter { bottom: 7rem; }
+@media (max-width: 540px) {
+  .nearFooter:not([open]) { bottom: 4rem; }
+  .nearFooter[open] { bottom: 9rem; }
+}
 .tools summary { cursor: pointer; }
 .tools label { display: block; margin-top: .75rem; }
 .tools select {

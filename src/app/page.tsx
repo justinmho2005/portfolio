@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { technicalSkills } from "../data/technicalSkills";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,63 +9,73 @@ import { experiencePhotos } from "../data/experiencePhotos";
 import HomeHeader from "./components/HomeHeader";
 import HomeHero from "./components/HomeHero";
 import styles from "./home.module.css";
+import heroStyles from "./components/HomeHero.module.css";
 
-const skillIcons = { code: "code", system: "idea", tools: "tools", chip: "chip", signal: "chip", file: "book" };
+const homeExperience: Record<string, string> = {
+  "Fresenius Medical Care": "Developing an embedded audit logging system using C++ and JSON, with an emphasis on improving code maintainability, implementing mock-based unit tests, and strengthening test automation.",
+  "Charles River Development": "Worked on containerizing a Java application's development environment using Docker and Docker Compose, focusing on maintaining API connectivity, validating integration behavior, and supporting future development.",
+};
 
-function Icon({kind}:{kind:string}) {
-  const paths:Record<string,string>={chip:"M7 7h10v10H7zM3 8h4m-4 4h4m-4 4h4m10-8h4m-4 4h4m-4 4h4M8 3v4m4-4v4m4-4v4M8 17v4m4-4v4m4-4v4",idea:"M9 17h6m-5 4h4M8 14a6 6 0 1 1 8 0l-1 3H9z",people:"M9 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6M3 21v-4a6 6 0 0 1 12 0v4M17 5a3 3 0 0 1 0 6m1 3a5 5 0 0 1 3 5v2",mountain:"M2 21l7-15 5 9 3-6 5 12H2zM6 12l3 2 2-3",code:"M8 5l-6 7 6 7m8-14 6 7-6 7M14 3l-4 18",tools:"M12 3v3m0 12v3M3 12h3m12 0h3M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0",book:"M12 5C8 2 4 3 2 4v16c4-2 7-1 10 1m0-16c4-3 8-2 10-1v16c-4-2-7-1-10 1V5z",work:"M3 8h18v13H3zM8 8V4h8v4M3 13c6 4 12 4 18 0",email:"M2 5h20v14H2zM2 5l10 8L22 5",link:"M10 8l3-3a4 4 0 0 1 6 6l-3 3M14 16l-3 3a4 4 0 0 1-6-6l3-3M8 16l8-8"};
-  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[kind]||paths.chip}/></svg>;
-}
+const skillOrder = [
+  "Programming Languages", "Developer Tools", "Testing & Verification",
+  "Web & Application Development", "Embedded Systems & Hardware", "Engineering Tools",
+];
+const homeSkills = [...technicalSkills].sort(
+  (a, b) => skillOrder.indexOf(a.title) - skillOrder.indexOf(b.title)
+);
+
+const skillLabels: Record<string, string> = {
+  "Developer Tools": "Development tools",
+  "Unit Testing": "unit testing",
+  "Integration Testing": "integration testing",
+  Mocking: "mocking",
+  Debugging: "debugging",
+  Serialization: "serialization",
+  "Memory-Mapped I/O": "memory-mapped I/O",
+};
 
 export default function Home() { return <><main id="main-content" tabIndex={-1} className="site-content"><HomeHeader/><HomeHero/>
   <section id="about" className={`${styles.light} ${styles.aboutSection}`}>
     <div className={`page-shell ${styles.about}`}>
       <div className={styles.aboutCopy}>
-        <p className={styles.label}>About me</p>
-        <h2>A little about me.</h2>
+        <h2>About me</h2>
         <p>
-          I&apos;m studying computer engineering at Northeastern and enjoy working across hardware and software. I like taking an idea from an early design through testing and seeing it work in the real world.
+          I&apos;m studying Computer Engineering and Computer Science at Northeastern University, with interests in software engineering, computer systems, and the intersection of hardware and software. I enjoy understanding how things work, solving problems, and building projects that put those ideas into practice.
         </p>
         <p>
-          When I&apos;m away from class or projects, I&apos;m usually golfing, following sports, or looking for a trail to hike.
+          Outside of engineering, you&apos;ll usually find me on a golf course, following sports, or exploring a new hiking trail.
         </p>
-        <Link href="/resume" className={styles.aboutLink}>More about my background <span aria-hidden="true">&rarr;</span></Link>
       </div>
       <figure className={styles.aboutPhoto}>
         <Image
           src="/justin-headshot.png"
           alt="Justin Ho"
           fill
-          sizes="(max-width: 750px) 100vw, 40vw"
+          sizes="(max-width: 750px) min(92vw, 360px), min(36vw, 360px)"
           className={styles.aboutPhotoImage}
         />
       </figure>
     </div>
   </section>
-    <section id="projects" className={`${styles.projectSection} section section--dark`}>
+  <section id="projects" className={styles.projectSection}>
     <div className="page-shell">
       <div className={styles.projectsHeading}>
-        <h2>Selected projects.</h2>
-        <Link href="/projects" className={styles.allProjectsLink}>All projects <span aria-hidden="true">&rarr;</span></Link>
+        <h2>Selected projects</h2>
       </div>
       <div className={styles.featuredProjects}>
-        {featuredProjects.map(({ project, visual }) => (
-          <FeaturedProjectCard
-            key={project.slug}
-            project={project}
-            visual={visual}
-          />
+        {featuredProjects.map(({ project }) => (
+          <FeaturedProjectCard key={project.slug} project={project} />
         ))}
+      </div>
+      <div className={`${heroStyles.actions} ${styles.projectsAction}`}>
+        <Link href="/projects" className={heroStyles.secondary}>View all projects</Link>
       </div>
     </div>
   </section>
-    <section id="experience" className={styles.light}>
+  <section id="experience" className={styles.experienceSection}>
     <div className="page-shell">
-      <div className={styles.heading}>
-        <div><p className={styles.label}>Experience</p><h2>Co-op roles.</h2></div>
-        <Link href="/experience" className={styles.outlineButton}>Full experience <span aria-hidden="true">&rarr;</span></Link>
-      </div>
-      <div className={styles.experienceList}>
+      <h2>Professional experience</h2>
+      <div>
         {experience.map(job => (
           <article key={job.company} className={styles.experienceEntry}>
             <figure className={styles.experiencePhoto}>
@@ -74,7 +85,7 @@ export default function Home() { return <><main id="main-content" tabIndex={-1} 
                   alt={experiencePhotos[job.company].alt}
                   fill
                   unoptimized={!!experiencePhotos[job.company].source}
-                  sizes="(max-width: 750px) 100vw, 240px"
+                  sizes="(max-width: 750px) 100vw, (max-width: 1200px) 28vw, 320px"
                 />
               </a>
               {experiencePhotos[job.company].source && (<figcaption><a href={experiencePhotos[job.company].source} target="_blank" rel="noreferrer">{experiencePhotos[job.company].credit}</a></figcaption>)}
@@ -86,34 +97,60 @@ export default function Home() { return <><main id="main-content" tabIndex={-1} 
               </div>
               <p className={styles.experienceMeta}>{job.period}<span>{job.location}</span></p>
               <div className={styles.experienceSummary}>
-                <p>{job.summary}</p>
-                <p className={styles.experienceTechnologies}>{job.tags.slice(0, 4).join(" · ")}</p>
+                <p>{homeExperience[job.company] ?? job.summary}</p>
+                <p className={styles.experienceTechnologies}>{job.tags.slice(0, 4).map(tag => tag === "Unit Testing" ? "Unit testing" : tag).join(" · ")}</p>
               </div>
             </div>
           </article>
         ))}
       </div>
+      <div className={`${heroStyles.actions} ${styles.experienceAction}`}>
+        <Link href="/experience" className={heroStyles.secondary}>View all experience</Link>
+      </div>
     </div>
   </section>
   <section className={styles.skills}>
     <div className="page-shell">
-      <div className={styles.heading}>
-        <div><p className={styles.label}>Technical skills</p><h2>Tools for building and testing.</h2></div>
-        <p>Skills I’ve used across projects and co-op work.</p>
-      </div>
+      <h2>Technical skills</h2>
       <div className={styles.skillsGrid}>
-        {technicalSkills.map(({ icon, title, items }) => (
-          <article key={title}>
-            <Icon kind={skillIcons[icon]} />
-            <div>
-              <h3>{title}</h3>
-              <div className={styles.tags}>{items.map(item => <span key={item}>{item}</span>)}</div>
-            </div>
-          </article>
+        {homeSkills.map(({ title, items }) => (
+          <div key={title}>
+            <h3>{skillLabels[title] ?? title[0] + title.slice(1).toLowerCase()}</h3>
+            <p>
+              {items.map((item, index) => (
+                <Fragment key={item}>
+                  {index > 0 && ", "}<span>{skillLabels[item] ?? item}</span>
+                </Fragment>
+              ))}
+            </p>
+          </div>
         ))}
       </div>
     </div>
   </section>
-  <section id="education" className={styles.light}><div className={`page-shell ${styles.education}`}><div><p className={styles.label}>Education</p><h2>Northeastern University.</h2><figure className={styles.city}><Image src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Ell_Hall_-_Northeastern_University_%2854953357542%29.jpg/960px-Ell_Hall_-_Northeastern_University_%2854953357542%29.jpg" alt="Ell Hall at Northeastern University’s Boston campus" width={960} height={540} unoptimized sizes="(max-width: 800px) 100vw, 400px"/><figcaption>Photo by <a href="https://commons.wikimedia.org/wiki/File:Ell_Hall_-_Northeastern_University_(54953357542).jpg">Ajay Suresh / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure></div><div className={styles.degree}><div className={styles.university}><Icon kind="book"/><span>Northeastern<br/>University</span></div><h3>B.S. in Computer Engineering &amp; Computer Science</h3><p className={styles.meta}>Combined major · Honors Program<br/>Boston, MA · Expected graduation: Spring 2028</p><p>Coursework in digital design, computer architecture, circuits, and embedded systems, reinforced by hands-on projects and co-op experience.</p><Link href="/education" className={styles.lightButton}>Explore my education →</Link></div><div className={styles.educationFeatures}>{[["book","Relevant coursework","Digital design, circuits and signals, embedded systems, and electronics."],["chip","Academic projects","RISC-V processor, FPGA servo control, and ECG circuits."],["work","Co-op program","Embedded software and containerized Java development."],["mountain","Boston perspective","Studying and building at Northeastern in Boston."]].map(([icon,title,copy])=><article key={title}><Icon kind={icon}/><div><h3>{title}</h3><p>{copy}</p></div></article>)}</div></div></section>
+  <section id="education" className={styles.educationSection}>
+    <div className="page-shell">
+      <h2>Education</h2>
+      <div className={styles.education}>
+          <figure className={styles.city}>
+            <Image src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Ell_Hall_-_Northeastern_University_%2854953357542%29.jpg/960px-Ell_Hall_-_Northeastern_University_%2854953357542%29.jpg" alt="Ell Hall at Northeastern University’s Boston campus" width={960} height={540} unoptimized sizes="(max-width: 800px) 100vw, 500px"/>
+            <figcaption>Photo by <a href="https://commons.wikimedia.org/wiki/File:Ell_Hall_-_Northeastern_University_(54953357542).jpg">Ajay Suresh / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+          </figure>
+          <div className={styles.degree}>
+            <h3>Northeastern University</h3>
+            <p className={styles.degreeName}>B.S. in Computer Engineering &amp; Computer Science</p>
+            <p className={styles.degreeFacts}>
+              Combined major · Honors Program<br />
+              Boston, MA · Expected graduation: Spring 2028
+            </p>
+            <p className={styles.degreeDescription}>
+              My studies combine software development, computer architecture, digital systems, and embedded engineering, with practical experience gained through academic projects and Northeastern&apos;s co-op program.
+            </p>
+          </div>
+      </div>
+      <div className={`${heroStyles.actions} ${styles.educationAction}`}>
+        <Link href="/education" className={heroStyles.secondary}>View education</Link>
+      </div>
+    </div>
+  </section>
 </main></>; }
-
