@@ -2,18 +2,18 @@
 .page h1,.page h2,.page h3 { font-weight:700; }
 .page h2 { font-size:clamp(1.65rem,2.7vw,2.3rem); line-height:1.12; letter-spacing:-.035em; }
 .page p { line-height:1.65; }
-.label { font-size:.64rem; text-transform:uppercase; letter-spacing:.26em; color:var(--lavender); margin:0 0 10px; font-weight:600; }
-.hero { padding:30px 0 28px; background:linear-gradient(90deg,rgba(20,15,28,.94),rgba(20,15,28,.55)),url('/hero-white-mountains.webp') center 50%/cover; }
-.back { display:inline-block; color:var(--lavender); font-size:.75rem; margin-bottom:23px; }
+.label { font-size:.64rem; text-transform:uppercase; letter-spacing:.26em; color:var(--link); margin:0 0 10px; font-weight:600; }
+.hero { padding:30px 0 28px; background:var(--bg-primary); }
+.back { display:inline-block; color:var(--link); font-size:.75rem; margin-bottom:23px; }
 .hero h1 { font-size:clamp(2rem,3.2vw,3.1rem); letter-spacing:-.045em; line-height:1.07; margin:0 0 18px; }
 .tags { display:flex; flex-wrap:wrap; gap:6px; }
-.tags span { font-size:.66rem; color:var(--lavender); padding:5px 9px; border-radius:4px; background:rgba(185,160,255,.12); }
-.navigation { padding:25px 0; border-top:1px solid var(--border-dark); }
+.tags span { font-size:.66rem; color:var(--text-primary); padding:5px 9px; border-radius:4px; background:var(--bg-elevated); }
+.navigation { padding:25px 0; border-top:1px solid var(--divider); }
 .navigation>div { display:grid; grid-template-columns:1fr auto 1fr; gap:30px; align-items:center; }
 .navigation a { display:flex; flex-direction:column; gap:8px; }
 .navigation a:last-child { text-align:right; }
-.navigation span,.allProjects { font-size:.8rem; color:var(--lavender); }
-.navigation strong { font-size:.72rem; font-weight:400; max-width:270px; color:var(--text-secondary); }
+.navigation span,.allProjects { font-size:.8rem; color:var(--link); }
+.navigation strong { font-size:.72rem; font-weight:400; max-width:270px; color:var(--muted); }
 .navigation a:last-child strong { margin-left:auto; }
 @media(max-width:600px) {
   .hero h1 { font-size:2.2rem; }
@@ -27,17 +27,17 @@
 .courseFigure {
   margin: 1.25rem 0 0;
   padding: 1rem;
-  border: 1px solid var(--border-dark);
+  border: 1px solid var(--divider);
   border-radius: 7px;
-  background: #0c0c0c;
-  color: var(--text-secondary);
+  background: var(--terminal);
+  color: var(--muted);
   font-size: .9rem;
   line-height: 1.55;
 }
 .courseFigure a, .courseFigure button {
   display: block;
   overflow: hidden;
-  color: var(--lavender);
+  color: var(--link);
   font-size: .8rem;
   margin-bottom: .4rem;
 }

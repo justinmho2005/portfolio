@@ -7,6 +7,7 @@
   margin-bottom: .8rem;
 }
 .dialog {
+  color: var(--text-primary);
   margin: auto;
   background: var(--bg-primary);
   padding: 1rem;
