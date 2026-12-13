@@ -88,20 +88,6 @@
   }
   .button:active { transform: scale(.98); }
 }
-.notice {
-  width: min(24rem, 90vw);
-  border: 0;
-  margin: auto;
-  padding: 0;
-  background: var(--bg-primary);
-  color: var(--text-primary);
-  text-align: left;
-}
-.notice::backdrop { background: color-mix(in srgb, var(--text-primary) 40%, transparent); }
-.notice > div { padding: clamp(20px, 5vw, 32px); }
-.notice h2 { font-size: 1.5rem; margin-bottom: 12px; }
-.notice form { margin-top: 20px; }
-
 
 @media (max-width: 760px) {
   .row { flex-direction: column; gap: 8px; }
@@ -115,7 +101,7 @@
 @page resume { margin: 13mm 14mm; }
 @media print {
   body:has(.page) > :is(header, footer, details, a, nextjs-portal),
-  .page .action, .notice, .notice::backdrop { display: none; }
+  .page .action { display: none; }
   body:has(.page), .page { page: resume; background: white; }
   .page {
     --space: 8pt;

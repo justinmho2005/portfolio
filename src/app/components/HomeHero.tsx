@@ -1,3 +1,4 @@
+import ResumePreview from "./ResumePreview";
 import Link from "next/link";
 import { contact } from "../../data/contact";
 import styles from "./HomeHero.module.css";
@@ -21,9 +22,7 @@ export default function HomeHero({
           <Link href="/projects" className={styles.primary}>
             View projects
           </Link>
-          <Link href="/resume" className={styles.secondary}>
-            View resume
-          </Link>
+          <ResumePreview className={styles.secondary} />
         </div>
         <div className={styles.links}>
           <a href={contact.github}>GitHub</a>

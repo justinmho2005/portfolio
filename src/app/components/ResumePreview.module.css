@@ -1,0 +1,107 @@
+html:has(.dialog[open]), body:has(.dialog[open]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.dialog {
+  margin: auto;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  width: min(94vw, 51rem);
+  height: 89dvh;
+  max-width: none;
+  max-height: none;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+.dialog::backdrop { background: rgb(0 0 0 / 42%); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .dialog, .dialog::backdrop { transition: opacity 130ms ease; }
+  @starting-style {
+    .dialog[open], .dialog[open]::backdrop { opacity: 0; }
+  }
+  .dialog[data-closing], .dialog[data-closing]::backdrop { opacity: 0; }
+}
+
+.panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  height: 100%;
+}
+
+.panel header, .panel footer {
+  display: flex;
+  align-items: center;
+  padding: 10px 12px 10px 20px;
+  gap: 8px;
+}
+
+.panel strong { font-size: 1.125rem; font-weight: 650; }
+.panel button, .download {
+  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+  min-height: 44px;
+  border-radius: 4px;
+}
+
+.panel button {
+  width: 44px;
+  font-size: 1.45rem;
+  line-height: 1;
+}
+
+.panel button:disabled { opacity: .4; cursor: default; }
+.panel button:enabled:hover { background: var(--bg-secondary); }
+.download {
+  margin-left: auto;
+  background: var(--accent);
+  color: var(--button-text);
+  font-size: .94rem;
+  font-weight: 600;
+  padding-inline: 1rem;
+}
+.download:hover { background: var(--button-hover); }
+
+.viewport {
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--bg-secondary);
+  border-block: 1px solid var(--divider);
+  scrollbar-gutter: stable;
+}
+
+.viewport:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.viewport p, .viewport :global(.react-pdf__message) { padding: 1rem; }
+.viewport :global(.react-pdf__Page) { width: max-content; }
+
+.panel footer {
+  padding-block: 2px;
+  gap: 0;
+  font-size: .875rem;
+}
+
+.panel footer a {
+  margin-right: auto;
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  padding-block: 12px;
+}
+
+.panel output { min-width: 3rem; text-align: center; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 640px), (max-height: 500px) {
+  .dialog { width: 100%; height: 100dvh; border-radius: 0; }
+  .panel { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  .panel header, .panel footer { padding-inline: 12px 4px; gap: 0; }
+  .panel header { padding-block: 6px; }
+  .download { padding-inline: .75rem; font-size: .875rem; }
+  .panel footer { font-size: .8125rem; }
+  .viewport { scrollbar-gutter: auto; }
+}

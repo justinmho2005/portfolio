@@ -1,5 +1,4 @@
-import { existsSync } from "node:fs";
-import { join } from "node:path";
+import ResumePreview from "../components/ResumePreview";
 import type { Metadata } from "next";
 import Link from "next/link";
 import SectionHeader from "../components/SectionHeader";
@@ -9,7 +8,6 @@ import { allProjects } from "../../data/projects";
 import { technicalSkills } from "../../data/technicalSkills";
 import hero from "../components/HomeHero.module.css";
 import projects from "../projects/projects.module.css";
-import ResumeNotice from "./ResumeNotice";
 import styles from "./resume.module.css";
 
 export const metadata: Metadata = {
@@ -17,17 +15,10 @@ export const metadata: Metadata = {
   description: "Justin Ho’s engineering co-ops, education, technical skills, and selected software and hardware projects.",
 };
 
-const filename = "Justin_Ho_Resume.pdf";
-const hasResume = existsSync(join(process.cwd(), "public", filename));
-
 function ResumeAction() {
   return (
     <div className={`${hero.actions} ${styles.action}`}>
-      {hasResume ? (
-        <a className={hero.primary} href={`/${filename}`} download={filename}>Download resume</a>
-      ) : (
-        <ResumeNotice />
-      )}
+      <ResumePreview className={hero.primary} />
     </div>
   );
 }

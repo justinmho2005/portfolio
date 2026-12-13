@@ -7,8 +7,8 @@ Updated October 10, 2026. This is the consolidated content checklist for the lat
 - [x] LinkedIn: https://www.linkedin.com/in/JustinMHo
 - [x] GitHub: https://github.com/justinmho2005
 - [x] Phone: (860) 748-3256; portfolio source link added on Contact
-- [ ] Final resume PDF and download link
-- [x] Connected Contact actions and Home social links; resume PDF remains pending final file confirmation
+- [x] Four targeted resume PDFs with Software Engineering as the default
+- [x] Connected Contact actions and Home social links
 
 ## About
 - [x] Home and resume introductions reflect Justin’s interest in hardware, software, and bringing physical systems to life with code

@@ -1,5 +1,6 @@
+import ResumePreview from "../components/ResumePreview";
 import type { Metadata } from "next";
-import Link from "next/link";
+import { resumes } from "../../data/resumes";
 import SectionHeader from "../components/SectionHeader";
 import { contact } from "../../data/contact";
 import hero from "../components/HomeHero.module.css";
@@ -57,12 +58,11 @@ export default function Page() {
         </div>
         <section className={styles.resume}>
           <div className={`page-shell ${styles.resumeInner}`}>
-            <div>
-              <h2>Resume</h2>
-              <p>My professional experience, education, technical skills, and selected projects.</p>
-            </div>
-            <div className={`${hero.actions} ${styles.resumeAction}`}>
-              <Link className={hero.secondary} href="/resume">View resume</Link>
+            <h2>Resumes</h2>
+            <div className={hero.links}>
+              {resumes.map(({ title, href }) => (
+                <ResumePreview key={href} href={href}>{title}</ResumePreview>
+              ))}
             </div>
           </div>
         </section>
