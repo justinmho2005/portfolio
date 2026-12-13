@@ -1,0 +1,16 @@
+.open { width: 100%; text-align: left; }
+.open, .dialog button { cursor: pointer; }
+.frame {
+  display: block;
+  aspect-ratio: 1917 / 1139;
+  overflow: hidden;
+  margin-bottom: .8rem;
+}
+.dialog {
+  margin: auto;
+  background: var(--bg-primary);
+  padding: 1rem;
+}
+.dialog::backdrop { background: rgb(0 0 0 / 75%); }
+.fullSize { max-height: 80dvh; overflow: auto; }
+.fullSize .frame { width: 1917px; margin: 0; }

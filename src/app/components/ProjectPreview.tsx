@@ -1,10 +1,10 @@
 import Image from "next/image";
-import type { CourseworkSection } from "../../data/coursework";
+import type { ProjectSection } from "../../data/project-section";
 import type { Project } from "../../data/projects";
 import styles from "./ProjectPreview.module.css";
 
 export default function ProjectPreview({ project }: { project: Project }) {
-  const sections: CourseworkSection[] = project.sections;
+  const sections: ProjectSection[] = project.sections;
   const screenshots = sections.flatMap(section => section.screenshots ?? []);
 
   return (

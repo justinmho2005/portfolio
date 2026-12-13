@@ -1,19 +1,6 @@
 const cs3100 = "CS 3100 · Fall 2025";
 const cs2510 = "CS 2510 · Fall 2024";
 
-export type CourseworkSection = {
-  title: string;
-  text: string;
-  screenshots?: {
-    src: string;
-    width: number;
-    height: number;
-    alt: string;
-    caption: string;
-    focusLeft?: boolean;
-  }[];
-};
-
 export const coursework = [
   {
     slug: "sanguine",
@@ -29,10 +16,17 @@ export const coursework = [
       {
         title: "Setting up the board",
         text: "The model tracks the active player, two decks, two hands and a board of cells. The board takes a positive row count and an odd number of columns greater than one. Red starts with a pawn in each cell along the left edge and Blue starts on the right. The game loads the bundled deck configuration for each side, mirrors Blue’s influence patterns horizontally, shuffles the decks and deals five cards to each player.",
+        screenshots: [{
+          src: "/projects/sanguine/173836.png",
+          width: 1917, height: 1198,
+          cropTaskbar: true,
+          alt: "Red’s opening window with one red pawn in each leftmost cell, blue pawns on the right and five red cards below.",
+          caption: "Red moves first on this five-row, seven-column board. The hand shows each card’s cost, score and influence pattern.",
+        }],
       },
       {
         title: "Playing a turn",
-        text: "Red goes first. To play a card, the cell must contain enough friendly pawns to cover its cost. In the opening hand shown below, Wheel costs one pawn and Big costs three. Wheel can go straight onto the left edge. Big has to wait until Red builds up a cell. Playing a card replaces the pawns there, removes the card from the hand and resets the consecutive pass count.",
+        text: "Red goes first. To play a card, the cell must contain enough friendly pawns to cover its cost. In the opening hand shown above, Wheel costs one pawn and Big costs three. Wheel can go straight onto the left edge. Big has to wait until Red builds up a cell. Playing a card replaces the pawns there, removes the card from the hand and resets the consecutive pass count.",
       },
       {
         title: "Reading the 5×5 influence pattern",
@@ -41,6 +35,13 @@ export const coursework = [
       {
         title: "Claiming or converting a cell",
         text: "The same influence mark has different effects depending on what it reaches. An empty cell gains a pawn. A friendly group gains another pawn. Two opposing pawns become two friendly pawns, preserving the count while changing who can use them. A card already on the board stays put.",
+        screenshots: [{
+          src: "/projects/sanguine/174639.png",
+          width: 1917, height: 1198,
+          cropTaskbar: true,
+          alt: "Red cards extend from the left and blue cards cluster on the right. A group of three red pawns sits in the bottom row.",
+          caption: "Red now has enough pawns in the second cell of the bottom row to play Big, the three-pawn card at the left of the hand.",
+        }],
       },
       {
         title: "Passing, scoring and ending the game",
@@ -49,6 +50,13 @@ export const coursework = [
       {
         title: "Two windows, one game",
         text: "Each player has a Swing window and a controller connected to the same model. The window title identifies the player, the status line says whose turn it is and the board panel shows the active hand and both scores. Click a card and a cell to highlight them in yellow. Press C or Enter to confirm, or P or Space to pass and clear the selection.",
+        screenshots: [{
+          src: "/projects/sanguine/173917.png",
+          width: 1917, height: 1198,
+          cropTaskbar: true,
+          alt: "Yellow highlights surround Wheel in the first hand slot and fill the leftmost cell of the middle row.",
+          caption: "Wheel costs one pawn. The highlighted cell has exactly one, and the board stays unchanged until Red confirms.",
+        }],
       },
       {
         title: "How the interface stays in sync",
