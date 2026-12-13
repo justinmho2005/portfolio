@@ -3,42 +3,82 @@ import Image from "next/image";
 import SectionHeader from "../components/SectionHeader";
 import { experience } from "../../data/experience";
 import { experiencePhotos } from "../../data/experiencePhotos";
+import projects from "../projects/projects.module.css";
+import styles from "./experience.module.css";
 
-export const metadata: Metadata = { title: "Experience | Justin Ho", description: "Co-op experience in embedded software, verification, and distributed software systems." };
+export const metadata: Metadata = {
+  title: "Experience | Justin Ho",
+  description: "My professional experience through Northeastern University's co-op program, working in software development and embedded systems.",
+};
 
-const roles = [{ id: "fresenius", year: "2026" }, { id: "charles-river", year: "2025" }];
+const details: Record<string, {
+  id: string;
+  paragraphs: string[];
+  technologies: string[];
+}> = {
+  "Fresenius Medical Care": {
+    id: "fresenius",
+    technologies: ["C++", "JSON", "Linux", "Unit testing", "Mocking", "Test automation"],
+    paragraphs: [
+      "At Fresenius, I worked on an embedded audit logging system written in C++ that used JSON to record events. Much of my work involved refactoring the code to make it easier to maintain.",
+      "As I made changes, I wrote unit tests that used mocks to check the logging code in isolation. I also worked on automating those checks so we could repeat them as the software evolved.",
+    ],
+  },
+  "Charles River Development": {
+    id: "charles-river",
+    technologies: ["Java", "Docker", "Docker Compose", "APIs", "Dev containers", "Integration testing"],
+    paragraphs: [
+      "During my co-op, I started working on moving a Java application's development environment into a dev container. I was new to Docker and Docker Compose, and I learned both while finding my way around a large Java codebase.",
+      "The application needed to reach another internal application through an API from inside the container. To understand how the two worked together, I investigated the connection, checked the setup manually, and ran the existing integration tests.",
+      "The project was still underway when my co-op ended, and I helped define the next steps for development.",
+    ],
+  },
+};
 
 export default function Page() {
-  return <><SectionHeader active="Experience" /><main id="main-content" tabIndex={-1} className="journey-page">
-    <section className="journey-hero">
-      <div className="page-shell"><p className="section-kicker">Experience</p><h1>Where I&apos;ve <span>worked.</span></h1><p>So far, I&apos;ve worked on a Java development environment at Charles River and embedded software verification at Fresenius.</p><a href="#fresenius" className="journey-down" aria-label="Explore co-op experience">↓</a></div>
-    </section>
-    <div className="page-shell journey-roles">{experience.map((job, index) => {
-      const role = roles[index];
-      const photo = experiencePhotos[job.company];
-      const image = photo.portrait ?? photo;
-      return <article id={role.id} key={role.id} className="journey-role">
-        <div className="journey-overview">
-          <figure className={photo.portrait ? "journey-photo journey-photo--portrait" : "journey-photo"}>
-            <Image src={image.src} alt={image.alt} fill unoptimized={!!photo.source}
-              sizes="(max-width: 760px) 100vw, (max-width: 1228px) 40vw, 472px" />
-            <div className="journey-year"><strong>{role.year}</strong><span>Co-op</span></div>
-            {photo.source && (
-              <figcaption><a href={photo.source} target="_blank" rel="noreferrer">{photo.credit}</a></figcaption>
-            )}
-          </figure>
-          <div className="journey-role-copy"><p className="section-kicker">0{index + 1} / Work experience</p><h2>{job.role}</h2><h3>{job.company}</h3><div className="journey-meta"><span>{job.location}</span><span>{job.period}</span></div><p>{job.summary}</p><div className="tag-row">{job.tags.map(tag => <span key={tag}>{tag}</span>)}</div><a className="text-link text-link--light" href={`#${role.id}-focus`}>Explore the work ↓</a></div>
-        </div>
-        <div id={`${role.id}-focus`} className="journey-focus">
-          <section><div><h3>What I worked on</h3><ul>{job.focus.map(item => <li key={item}>{item}</li>)}</ul></div></section>
-        </div>
-        {job.story && <div className="journey-story">
-          <section><p className="section-kicker">Challenge & approach</p><h3>A connected development environment</h3><p>{job.story.challenge}</p></section>
-          <section><p className="section-kicker">Verification</p><h3>Checking the integration</h3><p>{job.story.testing}</p></section>
-          <section><p className="section-kicker">What I learned</p><h3>Working inside a larger software system</h3><p>{job.story.learning}</p></section>
-        </div>}
-      </article>;
-    })}</div>
-  </main></>;
+  return (
+    <>
+      <SectionHeader active="Experience" />
+      <main id="main-content" tabIndex={-1} className={styles.page}>
+        <header className={`page-shell ${projects.intro} ${styles.intro}`}>
+          <h1>Experience</h1>
+        </header>
+        {experience.map(job => {
+          const role = details[job.company];
+          const photo = experiencePhotos[job.company];
+          const image = photo.portrait ?? photo;
+          return (
+            <article key={role.id} id={role.id} className={styles.employer}>
+              <div className={`page-shell ${styles.overview}`}>
+                <figure>
+                  <div className={styles.photo}>
+                    <Image src={image.src} alt={image.alt} fill unoptimized={!!photo.source}
+                      sizes="(max-width: 860px) 100vw, (max-width: 1228px) 42vw, 496px" />
+                  </div>
+                  {photo.source && (
+                    <figcaption>
+                      <a href={photo.source} target="_blank" rel="noreferrer">{photo.credit}</a>
+                    </figcaption>
+                  )}
+                </figure>
+                <div className={styles.copy}>
+                  <header>
+                    <h2>{job.company}</h2>
+                    <p className={styles.role}>{job.role}</p>
+                    <p className={styles.meta}><span>{job.period}</span> <span>{job.location}</span></p>
+                  </header>
+                  <div className={styles.narrative} id={`${role.id}-focus`}>
+                    {role.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+                  </div>
+                  <p className={styles.technologies}>
+                    {role.technologies.map(technology => <span key={technology}>{technology}</span>)}
+                  </p>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </main>
+    </>
+  );
 }
-

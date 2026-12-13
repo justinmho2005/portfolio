@@ -12,7 +12,7 @@ import styles from "./home.module.css";
 import heroStyles from "./components/HomeHero.module.css";
 
 const homeExperience: Record<string, string> = {
-  "Fresenius Medical Care": "Developing an embedded audit logging system using C++ and JSON, with an emphasis on improving code maintainability, implementing mock-based unit tests, and strengthening test automation.",
+  "Fresenius Medical Care": "Worked on an embedded audit logging system using C++ and JSON, with an emphasis on improving code maintainability, implementing mock-based unit tests, and strengthening test automation.",
   "Charles River Development": "Worked on containerizing a Java application's development environment using Docker and Docker Compose, focusing on maintaining API connectivity, validating integration behavior, and supporting future development.",
 };
 

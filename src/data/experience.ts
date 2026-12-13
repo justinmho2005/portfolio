@@ -13,10 +13,10 @@ export const experience: Experience[] = [
   {
     company: "Fresenius Medical Care",
     role: "Embedded Software Engineering Co-op",
-    period: "Jul 2026 – Present",
+    period: "Jul 2026 – Dec 2026",
     location: "Lawrence, MA",
-    summary: "Contributing to an embedded Audit Log system using C++ and JSON, with a focus on refactoring for maintainability, developing mock-based unit tests, and improving test automation.",
-    focus: ["Refactoring embedded software for maintainability.", "Developing mock-based unit tests.", "Improving automation to make verification scalable and resilient to future software changes."],
+    summary: "Contributed to an embedded Audit Log system using C++ and JSON, with a focus on refactoring for maintainability, developing mock-based unit tests, and improving test automation.",
+    focus: ["Refactored embedded software for maintainability.", "Developed mock-based unit tests.", "Worked on automation to make verification scalable and resilient to future software changes."],
     tags: ["C++", "JSON", "Linux", "Unit Testing", "Mocks", "Test Automation"],
   },
   {

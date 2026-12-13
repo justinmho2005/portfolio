@@ -1,0 +1,101 @@
+.page {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.page .intro { padding-bottom: clamp(28px, 3vw, 40px); }
+.page .intro h1 { margin-bottom: 0; }
+
+.employer {
+  padding-bottom: clamp(44px, 6vw, 84px);
+  scroll-margin-top: 88px;
+}
+
+.employer + .employer {
+  background: var(--bg-secondary);
+  padding-top: clamp(44px, 6vw, 84px);
+}
+
+.employer h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 2.4vw, 2rem);
+  font-weight: 680;
+  line-height: 1.12;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+
+.role {
+  margin: 6px 0 0;
+  font-size: clamp(1.125rem, 1.6vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.overview {
+  display: grid;
+  grid-template-columns: 42% minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(48px, 5vw, 64px);
+}
+
+@media (min-width: 861px) {
+  .employer:nth-of-type(even) .overview {
+    grid-template-columns: minmax(0, 1fr) 42%;
+  }
+  .employer:nth-of-type(even) figure { order: 1; }
+}
+
+.overview figure { margin: 0; }
+.photo { position: relative; aspect-ratio: 4 / 3; }
+.photo img { object-fit: cover; }
+.overview figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: .8rem;
+  line-height: 1.45;
+}
+.overview a { text-decoration: underline; text-underline-offset: .2em; }
+.overview a:hover { color: var(--link); }
+
+.meta, .technologies {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+.meta { margin-top: 6px; font-size: .9375rem; }
+.meta, .technologies {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1em;
+  overflow: hidden;
+}
+.meta span, .technologies span { position: relative; }
+.meta span::before, .technologies span::before {
+  content: "\00b7";
+  position: absolute;
+  right: 100%;
+  width: 1em;
+  text-align: center;
+}
+.technologies { margin-top: 22px; font-size: .875rem; }
+
+.narrative p {
+  max-width: 62ch;
+  margin: 22px 0 0;
+  font-size: clamp(1.0625rem, 1.4vw, 1.125rem);
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+.narrative p + p { margin-top: 18px; }
+
+@media (max-width: 860px) {
+  .overview { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .copy { order: -1; }
+  .overview figure { max-width: 600px; }
+}
+
+@media (max-width: 760px) {
+  .employer { scroll-margin-top: 165px; }
+}
