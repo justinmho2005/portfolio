@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import FeaturedProjectCard, { type FeaturedProjectVisual } from "./components/FeaturedProjectCard";
-import { projects } from "../data/projects";
+import FeaturedProjectCard from "./components/FeaturedProjectCard";
+import { featuredProjects } from "../data/projects";
 import { experience } from "../data/experience";
 import { experiencePhotos } from "../data/experiencePhotos";
 import { contact } from "../data/contact";
@@ -14,25 +14,6 @@ function Icon({kind}:{kind:string}) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[kind]||paths.chip}/></svg>;
 }
 const skills=[ ["code","Programming",["C/C++","Python","SystemVerilog","MATLAB","TypeScript"]], ["chip","Hardware & embedded",["FPGA","Digital Logic","PWM","Analog Circuits"]], ["tools","Tools & platforms",["Vivado","Quartus","Git","Linux","Docker","PSpice"]], ["idea","Testing & analysis",["Unit Testing","Mocks","Integration Testing","Signal Analysis"]] ] as const;
-const featuredProjectVisuals: Record<string, FeaturedProjectVisual> = {
-  "hexapod-robot": {
-    type: "image",
-    src: "/projects/hexapod/pwm-schematic.png",
-    alt: "Original Quartus schematic for the hexapod servo PWM controller",
-    caption: "PWM controller schematic · Quartus",
-  },
-  "riscv-processor": {
-    type: "image",
-    src: "/riscv-datapath.png",
-    alt: "Original datapath diagram for the single-cycle processor",
-    caption: "Processor datapath · original project diagram",
-  },
-  "ecg-signal-conditioning": {
-    type: "placeholder",
-    label: "Project image to add",
-    description: "Circuit photo or measured ECG trace",
-  },
-};
 
 export default function Home() { return <><main id="main-content" tabIndex={-1} className="site-content"><HomeHeader/><HomeHero/>
   <section id="about" className={`${styles.light} ${styles.aboutSection}`}>
@@ -66,11 +47,11 @@ export default function Home() { return <><main id="main-content" tabIndex={-1} 
         <Link href="/projects" className={styles.allProjectsLink}>All projects <span aria-hidden="true">&rarr;</span></Link>
       </div>
       <div className={styles.featuredProjects}>
-        {projects.filter(project => project.slug !== "analog-circuit-design").map(project => (
+        {featuredProjects.map(({ project, visual }) => (
           <FeaturedProjectCard
             key={project.slug}
             project={project}
-            visual={featuredProjectVisuals[project.slug]}
+            visual={visual}
           />
         ))}
       </div>

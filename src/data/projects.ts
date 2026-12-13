@@ -1,3 +1,5 @@
+import { coursework, additionalCoursework, compilerProject, cs2800Projects } from "./coursework";
+
 export const projects = [
 { slug: "hexapod-robot", title: "FPGA-Controlled Hexapod Robot", category: "Robotics / Embedded", image: "/project-hexapod-scene-v1.png", alt: "Illustrative laptop scene with a hexapod robot and servo control interface", summary: "FPGA-based PWM generation and push-button control for the Spider robot, progressing from a single servo to independent control of three joints on one leg.", tags: ["FPGA", "PWM", "Quartus", "Servo Control"], sections: [
 { title: "Hardware and software together", text: "The documented FPGA work develops adjustable PWM generation and independent control of three servo-driven joints on one leg." },
@@ -5,7 +7,7 @@ export const projects = [
 { slug: "riscv-processor", title: "RISC-V-Style Single-Cycle Processor on FPGA", category: "FPGA / Digital Design", image: "/project-fpga-scene-v1.png", alt: "Illustrative laptop scene with processor design waveforms and an FPGA board", summary: "Designed and implemented a single-cycle processor on a Xilinx Zynq FPGA, integrating the datapath, control logic, register file, memory, instruction decoding, and branching.", tags: ["SystemVerilog", "RISC-V", "FPGA", "Vivado"], sections: [
 { title: "Processor architecture", text: "The design integrates a datapath and control logic with a register file, memory, instruction decoding, and branching on a Xilinx Zynq FPGA." },
 { title: "Datapath", text: "The project diagram below shows the processor’s components and control connections. Open the full image to inspect the signal labels and connections." }] },
-{ slug: "ecg-signal-conditioning", title: "ECG Signal Conditioning", category: "Analog / Signal Processing", image: "/project-ecg-scene-v1.png", alt: "Illustrative laptop scene with ECG signal analysis and an analog breadboard", summary: "Investigated ECG amplification and analog filtering with an AD627 instrumentation amplifier, LT1490 active filters, and preparation for data acquisition.", tags: ["Analog Circuits", "ECG", "Active Filters", "DAQ"], sections: [
+{ slug: "ecg-signal-conditioning", title: "ECG Signal Conditioning", category: "Analog / Signal Processing", image: "/project-ecg-scene-v1.png", alt: "Illustrative laptop scene with ECG signal analysis and an analog breadboard", summary: "Investigated ECG amplification and analog filtering with an AD627 instrumentation amplifier, LT1490 active filters, and NI USB-6001 acquisition.", tags: ["Analog Circuits", "ECG", "Active Filters", "DAQ"], sections: [
 { title: "Signal acquisition pipeline", text: "Instrumentation amplification and analog filtering prepare the ECG signal for acquisition. Separate MATLAB exercises used synthetic signals; completed MATLAB processing of the acquired ECG is not documented." },
 { title: "Technical focus", text: "The project connects circuit design with the acquisition and processing of ECG signals." }] }
 ,
@@ -19,7 +21,17 @@ export const projects = [
 { title: "Source material", text: "Based on Justin Ho’s final EECE 2413 Lab 1–5 reports from Spring 2026. The original schematic and AC sweep shown here come from Lab 4; the AC sweep is a simulation result, not a measured hardware trace." }
 ] }
 ];
-export type Project = (typeof projects)[number];
+export type Project = (typeof projects)[number] | (typeof coursework)[number];
+export const allProjects: Project[] = [
+  ...projects, compilerProject, ...cs2800Projects, ...coursework, ...additionalCoursework,
+];
 
-
-
+export const featuredProjects = [
+  { slug: "sanguine", caption: "Sanguine · Red’s turn" },
+  { slug: "mini-language-compiler", caption: "OCaml · Compiled loop and Fibonacci results" },
+  { slug: "klondike", caption: "Klondike · Basic and Whitehead" },
+].map(({ slug, caption }) => {
+  const project = allProjects.find(entry => entry.slug === slug);
+  if (!project) throw new Error("Missing featured project: " + slug);
+  return { project, visual: { type: "preview" as const, caption } };
+});

@@ -84,3 +84,26 @@
 .body :global(.case-study__section[id]) { scroll-margin-top:145px; }
 @media(max-width:850px) { .body :global(.case-study__section[id]) { scroll-margin-top:165px; } }
 
+
+.courseCopy { max-width:800px; padding-block:32px; overflow-wrap:anywhere; }
+
+.courseFigure {
+  margin: 1.25rem 0 0;
+  padding: 1rem;
+  border: 1px solid var(--border-dark);
+  border-radius: 7px;
+  background: #0c0c0c;
+  color: var(--text-secondary);
+  font-size: .9rem;
+  line-height: 1.55;
+}
+.courseFigure a {
+  display: block;
+  overflow: hidden;
+  color: var(--lavender);
+  font-size: .8rem;
+  margin-bottom: .4rem;
+}
+.courseFigure img { display: block; width: 100%; height: auto; margin-bottom: .8rem; }
+/* The terminal output occupies the left half of each wide capture. */
+.courseFigure .terminalOutput { width: 200%; max-width: none; }
