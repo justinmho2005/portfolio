@@ -12,11 +12,12 @@
 }
 
 .tools summary { cursor: pointer; }
+.tools label { display: block; margin-top: .75rem; }
 .tools select {
   display: block;
   max-width: 100%;
   padding: .5rem;
-  margin-block: .75rem;
+  margin-block: .25rem .75rem;
   background: var(--bg-primary);
   border: 1px solid var(--muted);
 }

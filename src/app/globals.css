@@ -2,23 +2,23 @@
 
 :root {
   color-scheme: light;
-  --bg-primary: #F5F3ED;
-  --bg-secondary: #E8E5DC;
-  --bg-elevated: #FCFBF8;
-  --accent: #AC532E;
-  --accent-secondary: #CB987C;
-  --text-primary: #21211F;
-  --text-secondary: #696862;
-  --contrast-bg: #191A18;
+  --bg-primary: #F2EFE6;
+  --bg-secondary: #E5E0D4;
+  --bg-elevated: #FAF8F2;
+  --accent: #203B53;
+  --accent-secondary: #A68A56;
+  --text-primary: #20282D;
+  --text-secondary: #646861;
+  --contrast-bg: #162A3A;
 }
 
 :root, [data-palette] {
   --link: color-mix(in srgb, var(--accent) 84%, var(--text-primary));
-  --muted: color-mix(in srgb, var(--text-secondary) 90%, var(--text-primary));
+  --muted: color-mix(in srgb, var(--text-secondary) 80%, var(--text-primary));
   --button-text: var(--bg-primary);
   --button-hover: color-mix(in srgb, var(--accent) 76%, var(--text-primary));
   --focus: var(--link);
-  --divider: color-mix(in srgb, var(--text-primary) 20%, transparent);
+  --divider: #D6D1C5;
   --contrast-text: var(--bg-primary);
   --contrast-link: color-mix(in srgb, var(--accent) 46%, var(--contrast-text));
   --contrast-divider: color-mix(in srgb, var(--contrast-text) 20%, transparent);
@@ -54,7 +54,16 @@ body {
   margin: 0;
   background: var(--bg-primary);
   color: var(--text-primary);
-  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+  --heading-font: var(--font-manrope);
+  --heading-weight: 680;
+  --heading-tracking: -.055em;
+  --heading-scale: .98;
+  --heading-leading: 1.08;
+  --body-weight: 450;
+  --body-leading: 1.56;
+  font-family: var(--body-font, var(--font-manrope)), Arial, Helvetica, sans-serif;
+  font-weight: var(--body-weight, 400);
+  line-height: var(--body-leading, 1.5);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -575,10 +584,7 @@ img {
     1px solid
     var(--divider);
 
-  background:
-    color-mix(in srgb, var(--bg-primary) 94%, transparent);
-
-  backdrop-filter: blur(8px);
+  background: var(--bg-primary);
 }
 
 .site-header__inner {
@@ -591,9 +597,9 @@ img {
 }
 
 .brand {
-  font-size: 1.55rem;
+  font-size: 1.35rem;
 
-  font-weight: 700;
+  font-weight: 650;
 
   letter-spacing: -0.04em;
 
@@ -614,11 +620,15 @@ img {
 
   font-size: 0.96rem;
 
-  transition: color 0.2s ease;
+  text-decoration: underline transparent;
+  text-underline-offset: .38em;
+  transition: color 180ms ease, text-decoration-color 180ms ease;
 }
 
-.nav a:hover {
+.nav a:is(:hover, :focus-visible, [aria-current="page"]),
+body:has(#about:target) .nav a[href="#about"] {
   color: var(--link);
+  text-decoration-color: currentColor;
 }
 
 /* ========================================================= */
@@ -1833,9 +1843,9 @@ img {
 
 .footer {
   padding: 10px 0;
-  border-top: 1px solid var(--divider);
-  background: var(--bg-secondary);
-  color: var(--muted);
+  border-top: 1px solid var(--contrast-divider);
+  background: var(--contrast-bg);
+  color: var(--contrast-text);
   font-size: 0.94rem;
   line-height: 1.4;
   text-align: left;
@@ -2209,7 +2219,16 @@ img {
 .experience-detail__section { margin-top: 2rem; } .experience-detail h4 { margin: 0 0 .6rem; font-size: 1.05rem; color: var(--link); }
 
 /* Navigation feedback and keyboard access. */
-.nav a[aria-current="page"] { color: var(--link); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .45rem; }
+@media (prefers-reduced-motion: reduce) {
+  .nav a { transition: none; }
+}
+
+body[data-typography]:not([data-typography="00"]) :is(h1, h2, h3, h4, h5, h6, .brand) {
+  font-family: var(--heading-font), Georgia, serif;
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+  line-height: var(--heading-leading);
+}
 a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: 3px; }
 .case-study__scene figcaption a { color: var(--link); }
 @media (max-width: 760px) { section[id], article[id] { scroll-margin-top: 165px; } }
@@ -2266,7 +2285,7 @@ main:not(.site-content) .button,
 @media(min-width:761px) and (max-width:1000px) { .nav { gap:1.1rem; } .nav a { font-size:.86rem; } }
 @media(max-width:760px) {
   .site-header__inner { gap:6px; padding-top:10px; padding-bottom:10px; }
-  .site-header .brand { font-size:1.4rem; }
+  .site-header .brand { font-size:1.25rem; }
   .site-header .nav { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:100%; gap:0 12px; }
   .site-header .nav a { min-height:44px; display:flex; align-items:center; font-size:.82rem; }
   .intro-home-replica .nav { display:flex; width:auto; }
