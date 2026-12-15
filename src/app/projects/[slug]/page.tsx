@@ -35,6 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 function projectContext(project: Project) {
+  if ("status" in project) return `${project.status} · ${project.context} · ${project.category}`;
   const context = "context" in project ? project.context : project.category;
   const semester = context.split(" · ")[1];
   const kind = project.slug === "hexapod-robot" || project.slug === "ecg-signal-conditioning"
@@ -65,6 +66,13 @@ function ArticlePart({ part }: { part: ProjectSection }) {
     <>
       {part.subsection && <h3>{part.title}</h3>}
       {part.text.split("\n\n").map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+      {part.milestones && (
+        <ol className={styles.roadmap}>
+          {part.milestones.map(({ name, status }) => (
+            <li key={name}>{name} <small>— {status}</small></li>
+          ))}
+        </ol>
+      )}
       {example && <pre className={styles.example}><code>{example}</code></pre>}
       {diagram && (
         <figure className={styles.diagram}>

@@ -28,6 +28,9 @@ export default function ProjectCard({
       )}
       <div>
         <h3>{title}</h3>
+        {"status" in project && (
+          <p className={styles.projectSemester}>{project.status}{showDate && ` · ${project.started}`}</p>
+        )}
         {semester && <p className={styles.projectSemester}>{semester}</p>}
         <p className={styles.projectDescription}>{description}</p>
       </div>

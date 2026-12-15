@@ -4,6 +4,7 @@ import Link from "next/link";
 import SectionHeader from "../components/SectionHeader";
 import { contact } from "../../data/contact";
 import { experience } from "../../data/experience";
+import { storageProject } from "../../data/storage";
 import { allProjects } from "../../data/projects";
 import { technicalSkills } from "../../data/technicalSkills";
 import hero from "../components/HomeHero.module.css";
@@ -53,6 +54,14 @@ const skills = [
 ];
 
 const selected = [
+  {
+    slug: storageProject.slug,
+    title: storageProject.title,
+    bullets: [
+      "Researching how a distributed block storage service could handle concurrent reads and writes when a storage node fails.",
+      "Planning automated recovery tests and benchmarks to measure how replication affects latency and throughput.",
+    ],
+  },
   {
     slug: "sanguine",
     title: "Sanguine Strategy Game",
@@ -189,7 +198,7 @@ export default function Page() {
                 <article key={slug}>
                   <header className={styles.row}>
                     <h3><Link href={`/projects/${slug}`}>{title}</Link></h3>
-                    <p className={styles.meta}>{semester}</p>
+                    <p className={styles.meta}>{"status" in project ? [project.status, project.started].join(" · ") : semester}</p>
                   </header>
                   <Details bullets={bullets} tools={project.tags} />
                 </article>

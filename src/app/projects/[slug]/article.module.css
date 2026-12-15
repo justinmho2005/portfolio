@@ -29,6 +29,9 @@
 .section h2 + h3 { margin-top: 0; }
 .section p { margin: 0; text-wrap: pretty; }
 .section p + p, .figure + p { margin-top: 18px; }
+.roadmap { list-style: decimal; padding-left: 1.6em; margin-top: 18px; }
+.roadmap li + li { margin-top: 8px; }
+.roadmap small { color: var(--muted); white-space: nowrap; }
 .section code { font-size: .9em; }
 .body.textOnly { margin-top: 18px; }
 .example { white-space: pre-wrap; margin: 16px 0 0; line-height: 1.5; color: var(--link); }

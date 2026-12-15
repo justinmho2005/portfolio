@@ -1,4 +1,7 @@
+import { storageProject, storagePreview } from "./storage";
+
 export const featuredPreviews: Record<string, { title: string; caption: string; description: string }> = {
+  [storageProject.slug]: storagePreview,
   sanguine: {
     title: "Sanguine Strategy Game",
     caption: "Game interface during Red's turn",

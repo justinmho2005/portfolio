@@ -19,7 +19,7 @@ export default function ProjectPreview({ project }: { project: Project }) {
         />
       ) : screenshots.map(({ src, alt, width, height, focusLeft }) => (
         <Image key={src} src={src} alt={alt} width={width} height={height}
-          className={focusLeft ? styles.terminal : styles.board} unoptimized />
+          className={screenshots.length === 1 ? undefined : focusLeft ? styles.terminal : styles.board} unoptimized />
       ))}
     </div>
   );

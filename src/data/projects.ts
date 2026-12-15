@@ -1,7 +1,10 @@
 import { coursework, additionalCoursework, compilerProject, cs2800Projects } from "./coursework";
 import { hexapodSections, riscvSections, ecgSections, analogSections } from "./hardware";
 
+import { storageProject, storagePreview } from "./storage";
+
 export const projects = [
+  storageProject,
   {
     slug: "hexapod-robot",
     title: "FPGA-Controlled Hexapod Robot",
@@ -48,9 +51,9 @@ const entries: Project[] = [
 ];
 
 export const featuredProjects = [
+  { slug: storageProject.slug, caption: storagePreview.caption },
   { slug: "sanguine", caption: "Sanguine · Red’s turn" },
   { slug: "mini-language-compiler", caption: "OCaml · Compiled loop and Fibonacci results" },
-  { slug: "klondike", caption: "Klondike · Basic and Whitehead" },
 ].map(({ slug, caption }) => {
   const project = entries.find(entry => entry.slug === slug);
   if (!project) throw new Error("Missing featured project: " + slug);
